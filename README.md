@@ -1,7 +1,14 @@
 # Sarah-Jane Gravina — Scientific portfolio
 
-Private review draft: **do not enable public GitHub Pages or change repository visibility before Sarah-Jane approves.**
+Selected undergraduate work in biochemistry, ecology and science communication.
 
-Open `index.html` locally to preview the responsive static site. PDFs under `samples/` contain selected, watermarked pages from the original academic assignments. They are samples rather than complete submissions. Marks are self-reported. The D-Prisma presentation is a proposed concept, not a validated intervention. The eDNA multimedia assignment is listed but the original video is not included.
+- [Centrifugation (100%)](samples/centrifugation.pdf)
+- [Nagambie–Wahring ecological review (100%)](samples/nagambie.pdf)
+- [Climate impacts: Kansas (80%)](samples/kansas.pdf)
+- [D-Prisma — conceptual synthetic skin bioengineering](samples/d-prisma.pdf)
+- [NF1-mutant melanoma](samples/melanoma.pdf)
+- [Environmental DNA — 5:16 explainer](samples/edna.mp4)
 
-Before publication: review excerpts for third-party figures, academic integrity and university assessment publication rules, verify marks, check accessibility and remove the private-draft note only when approved. The noindex metadata is not access control; repository privacy is essential.
+PDFs are selected, watermarked academic excerpts rather than complete submissions. Marks are self-reported. D-Prisma is a proposed concept, not a validated experimental intervention. References are retained in the excerpts. The video is a compressed, watermarked web copy.
+
+[LinkedIn](https://www.linkedin.com/in/sarahjanegravina/)
