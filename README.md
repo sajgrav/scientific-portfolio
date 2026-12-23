@@ -14,6 +14,10 @@ My interests span cellular stress responses, protein function and skin cancer re
 
 [Computational lab](https://sajgrav.github.io/scientific-portfolio/prototypes.html) — Cellular Dynamics Lab, Biochem Baddies virtual bench, and Lab Maths Tutor. Educational prototypes; not validated research software.
 
+## For fun
+
+[Creative visual experiments](https://sajgrav.github.io/scientific-portfolio/for-fun.html) — Wavi and Daisywave Plasma Studio, audio-reactive creative demonstrations of wave-like patterns.
+
 ## Selected academic projects
 
 - [Centrifugation (100%)](samples/centrifugation.pdf) — 20-slide excerpt
