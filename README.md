@@ -6,8 +6,8 @@ My interests span cellular stress responses, protein function and skin cancer re
 
 ## Explore my work
 
-- [Scientific portfolio](https://sajgrav.github.io/scientific-portfolio/) — selected undergraduate work in biochemistry, ecology and science communication.
-- [Professional profile](https://sajgrav.github.io/scientific-portfolio/profile.html) — qualifications, research training, clinical experience and career interests.
+- [Professional profile](https://sajgrav.github.io/scientific-portfolio/) — qualifications, research training, clinical experience and career interests.
+- [Academic portfolio](https://sajgrav.github.io/scientific-portfolio/academic.html) — selected undergraduate work in biochemistry, ecology and science communication.
 - [LinkedIn](https://www.linkedin.com/in/sarahjanegravina/) — professional networking.
 
 ## Interactive prototypes
