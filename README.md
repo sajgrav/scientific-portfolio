@@ -10,6 +10,10 @@ My interests span cellular stress responses, protein function and skin cancer re
 - [Professional profile](https://sajgrav.github.io/scientific-portfolio/profile.html) — qualifications, research training, clinical experience and career interests.
 - [LinkedIn](https://www.linkedin.com/in/sarahjanegravina/) — professional networking.
 
+## Interactive prototypes
+
+[Computational lab](https://sajgrav.github.io/scientific-portfolio/prototypes.html) — Cellular Dynamics Lab, Biochem Baddies virtual bench, and Lab Maths Tutor. Educational prototypes; not validated research software.
+
 ## Selected academic projects
 
 - [Centrifugation (100%)](samples/centrifugation.pdf) — 20-slide excerpt
