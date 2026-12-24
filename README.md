@@ -12,7 +12,7 @@ My interests span cellular stress responses, protein function and skin cancer re
 
 ## Interactive prototypes
 
-[Computational lab](https://sajgrav.github.io/scientific-portfolio/prototypes.html) — Cellular Dynamics Lab, Biochem Baddies virtual bench, and Lab Maths Tutor. Educational prototypes; not validated research software.
+[Computational lab](https://sajgrav.github.io/scientific-portfolio/prototypes.html) — Cellular Dynamics Lab, Biochemist Trainer virtual bench, and Lab Maths Tutor. Educational prototypes; not validated research software.
 
 ### For fun — within Computational Lab
 
