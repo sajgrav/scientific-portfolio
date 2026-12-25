@@ -2,22 +2,26 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sajgaj</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#0c0c12;color:#f6f3fd;font:17px/1.54 Arial,sans-serif;max-width:1230px;padding:0 5%}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#edfc95}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer,h2,nav{font:14px/1.5 'Courier New',monospace}header{padding:25px 0;border-bottom:1px solid #393740}header strong{font-size:17px}strong b{color:#d5e876}section{padding:54px 0 38px}h1{font-size:clamp(38px,4.7vw,72px);line-height:1.04;letter-spacing:-.065em;margin:0 0 16px}p{color:#c8c6d3;margin:14px 0 0;max-width:100%}h2{letter-spacing:.12em;font-size:13px;text-transform:uppercase}h2{border-bottom:1px solid #393740;padding-bottom:13px;color:#c8c6d3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 45px}article{background:#17171f;border:1px solid #373641;padding:22px;border-radius:12px}svg{width:42px;height:42px;fill:currentColor}h3{font-size:24px;letter-spacing:-.035em;margin:12px 0 15px}article a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #34333e;font-size:16px}article a:after{content:'↗';color:var(--c)}article p,footer{font-size:14px;color:#aaa8ba}footer{border-top:1px solid #393740;padding:20px 0 35px;flex-wrap:wrap}footer nav{color:white}svg{color:var(--c)}@media(max-width:850px){.grid{grid-template-columns:1fr;gap:20px}section{padding:34px 0}header nav{gap:12px}header strong{font-size:14px}header nav{font-size:13px}h1{font-size:clamp(35px,9.3vw,60px)}article{padding:18px}body{font-size:16px}}
-h1{display:flex;align-items:center;gap:.44em}
-h1 .shroom{width:1.12em;height:1.12em;flex:none;shape-rendering:crispEdges}
-@media(prefers-reduced-motion:no-preference){
-.shroom{animation:bob 2.094s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(-14.2857%)}50%{transform:translateY(14.2857%)}}
-}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1060px;padding:clamp(12px,3vw,32px) 4%;color:#fff9ed;background:#100f1c;font:16px/1.5 system-ui,sans-serif}
+.screen{border:2px solid #69577e;box-shadow:0 5px #080714;position:relative;background:#211e3a}
+canvas{display:block;width:100%;image-rendering:pixelated}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#about p{text-align:center;color:#f5e6f4;margin:24px auto;max-width:64ch}
+h2,footer,h3{font-family:monospace}
+h2{font-size:13px;color:#ffe28c;letter-spacing:.1em;text-transform:uppercase;margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{background:#1c1b2d;padding:18px;border:2px solid #484456;border-top:4px solid var(--c);box-shadow:0 4px #090814}
+article svg{width:30px;height:30px;fill:var(--c);vertical-align:middle;margin-right:10px}
+h3{display:inline;vertical-align:middle;font-size:clamp(16px,1.9vw,19px);color:var(--c)}
+a{display:flex;min-height:46px;align-items:center;justify-content:space-between;text-decoration:none;color:#fff9ed;border-top:1px solid #484456;padding:9px 0}
+a:first-of-type{margin-top:18px}a:after{content:'↗';color:var(--c)}a:hover,a:focus-visible{color:var(--c);background:#292639}
+article p,footer{color:#ccc6d7;font-size:14px}footer{margin:32px 0 16px;border-top:1px solid #484456;padding-top:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#about p{margin:18px auto}h2{margin-top:20px}article{padding:14px}}
 </style>
-<header><strong><b>✳</b></strong><nav><a href="#labs">Explore ↓</a></nav></header>
-<main><section id="about"><div>
-<h1>sajgaj<svg class="shroom" viewBox="0 0 7 7" aria-hidden="true">
-<path fill="#ff94bb" d="M1 1h5v2h1v1H0V3h1z"/>
-<path fill="white" d="M2 2h1v1H2zM4 2h1v1H4z"/>
-<path fill="#e6d5b5" d="M2 4h3v2H2z"/>
-</svg></h1>
-<p>A collection of code and interactive simulations inspired by physical and biochemical concepts.</p></div></section>
+<main><section id="about"><h1>sajgaj</h1>
+<div class="screen"><canvas id="room" width="480" height="210" role="img" aria-label="Pixel art lab bench with a pink floating mushroom, a monarch butterfly and twinkling hearts and stars around the sajgaj sign">sajgaj</canvas></div>
+<p>A collection of code and interactive simulations inspired by physical and biochemical concepts.</p></section>
 <h2 id="labs">Interactive simulations and tools</h2><div class="grid">
 <article style="--c:#d5e876"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h8v2h-1v5l6 9v2H1v-2l6-9V3H6zM9 3v6l-3 5h8l-3-5V3z"/><path d="M2 5h2v2H2zM15 9h2v2h-2z"/></svg>
 <h3>Biochemistry</h3><a href="labs/biochem-lab.html">Biochemist Trainer</a><a href="labs/cell-polarity.html">Cell Polarity Lab</a><a href="labs/lab-maths-tutor.html">Lab Maths Tutor</a></article>
@@ -26,4 +30,82 @@ h1 .shroom{width:1.12em;height:1.12em;flex:none;shape-rendering:crispEdges}
 <article style="--c:#be9cff"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h15v18H3zM5 3v14h11V3z"/><path d="M1 5h6v2H1zM1 9h6v2H1zM1 13h6v2H1zM9 6h5v2H9zM9 10h4v2H9z"/></svg>
 <h3>Notebook</h3><a href="notebook.html">Open notebook</a><p>Collect ideas, links and observations. Notes are saved in this browser on this device.</p></article>
 </div></main><footer>Educational simulations · Illustrative results</footer>
-</html>
+<script>
+const $=id=>document.getElementById(id),pink='#feb3d8',green='#a6efbc',yellow='#ffe28c',ink='#19142c';
+let tick=0;
+function scene(){
+ const c=$('room').getContext('2d'),R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)},B=(x,y,w,h,col)=>{R(x-2,y-2,w+4,h+4,ink);R(x,y,w,h,col);R(x,y,w,2,'#ffffff38')},dot=(x,y,col)=>{R(x-2,y,5,1,col);R(x,y-2,1,5,col)},a=tick/6;
+ R(0,0,480,210,'#29243e');
+ for(let j=0;j<9;j++)for(let i=-1;i<21;i++)R(i*25+j%2*12,18*j,24,17,['#433956','#463c5c','#493e5f'][(i+1+j*7)%3])
+ B(100,5,280,130,'#8d77a3');R(104,9,272,121,'#211e3a');
+ for(let i=0;i<17;i++)R(104,65+i*4,272,4,'rgb('+(34+i*9)+','+(30+i*4)+','+(61+i*5)+')')
+ for(let i=0;i<44;i++){let x=i*73%268+106,y=i*47%74+11;if(x>138&&x<342&&y<70)continue;R(x,y,1,1,pink);if((tick+i*5)%31<4)dot(x,y,yellow)}
+ for(let i=0;i<28;i++){let y=96+i*23%30;R(104+i*10,y,10,130-y,'#3b3057');for(let k=0;k<3;k++)R(106+i*10+k*3,y+3,1,2,i%3?yellow:pink)}
+ for(let x of [142,335])R(x,8,4,122,'#69577e')
+ for(let x of [0,388]){
+ B(x,5,91,115,'#534462');for(let h of [50,104]){for(let i=0;i<5;i++){let u=x+7+i*16,v=h-17-i%3*5;B(u,v,10,h-v-3,['#9676ab','#619f96','#ae657e'][i%3]);R(u+1,v-5,8,4,i%2?yellow:pink);R(u,v+6,10,6,'#efe1bb');R(u+2,v+8,6,1,ink)}B(x,h,91,4,'#ac8095')}}
+ R(0,136,480,74,'#a96b85');R(0,139,480,60,'#704d68');R(0,201,480,9,'#422f4e');R(0,199,480,3,'#ef99ae')
+ for(let x=0;x<480;x+=48)R(x,140,1,58,'#644459')
+ for(let y of [162,188])R(0,y,480,1,'#583b54')
+ function flask(x,y,col,h){R(x-11,y+2,28,3,'#39294d');B(x-4,y-h,8,16,'#aeccd7');R(x-6,y-h,12,2,'#efffff');for(let j=0;j<h-12;j++){let d=Math.min(13,4+Math.floor(j*.75));R(x-d-2,y-h+12+j,2*d+4,1,ink);R(x-d,y-h+12+j,2*d,1,j<h-25?'#9cb9c8':col);R(x-d+1,y-h+12+j,2,1,'#fff4e5')}
+ for(let i=0;i<3;i++){let n=(tick+i*9)%23;R(x+Math.sin(n+i)*4,y-3-n,2,2,'#fffae3');if(n>14)R(x+i*4-5,y-h+14-n,2,2,col)}}
+ flask(23,169,green,44);flask(53,177,pink,36)
+ // microscope
+ B(77,163,63,8,'#b5c6d2');B(115,120,14,42,'#8b91af');B(103,105,20,20,'#dedde5');B(89,103,17,29,'#c5d6e0');B(91,93,13,10,'#635774');B(88,89,19,5,ink);B(94,132,7,7,yellow);B(79,144,39,4,'#514764');B(90,158,18,4,green);B(116,131,12,12,'#514764');R(120,135,4,4,pink)
+ // pipette stand
+ B(152,161,44,4,'#a09aba');B(171,109,5,51,'#998daa');B(151,112,45,4,'#d4bbcf')
+ for(let i=0;i<3;i++){let x=156+14*i;B(x,100,7,29,'#f5e9d6');R(x,95,7,7,[pink,yellow,green][i]);R(x+1,112,5,8,ink);R(x+2,129,3,17,'#e3dee9');R(x+3,146,1,7,green)}
+ B(321,123,83,49,'#a2a3c4');B(329,130,43,18,ink);R(326,157,73,10,'#413556');R(333,161,56,3,pink)
+ c.fillStyle=green;c.font='bold 9px monospace';c.fillText('750 nm',334,142);R(383,133,8,8,tick%12<6?green:'#528472');R(382,145,10,4,yellow)
+ for(let i=0;i<14;i++){let u=i*2.4,l=12+i*1.4;for(let j=0;j<l;j++){R(444+Math.cos(u)*j,135-j*(.85+Math.sin(u)*.45),4,5,i%2?'#468872':'#8ad398')}if(i%3===0)dot(446+Math.cos(u)*l,135-l*(.85+Math.sin(u)*.45),yellow)}
+ B(432,136,27,22,'#ef92b3');B(428,133,35,5,pink);R(439,145,2,3,ink);R(450,145,2,3,ink);R(444,149,4,1,ink)
+ // tube rack
+ for(let i=0;i<8;i++){let x=211+12*i;B(x,137,7,29,'#b9c6db');R(x-1,135,9,4,[pink,green,yellow][i%3]);R(x+1,163-i*2,5,2+i*2,[pink,green,yellow][i%3])}
+ B(205,150,102,5,'#a497c2');B(206,167,100,6,'#78658d');R(208,155,4,12,ink);R(299,155,4,12,ink)
+ for(let i=0;i<8;i++)for(let j=0;j<3;j++)R(199+i*10,182+j*5,7,3,(i+j)%2?'#f4d19b':'#b6bce6')
+}
+const wing=["             ######","          ###o#o#o###","        ##o###++##o###","      ##o##++#+++#++#o#","    ##o##+++#++++#++###","   #o##++++#++++#++#o#","  ###+++++#++++#++###"," ##++####+++++#++#o#"," #++#++++####+++###","##+#++++#++++###o#","#+#+++##+++###o##","###########o###","#++#+++##+###","#++#++++##++##","##++#++++#++#o#"," #+++#+++#++###"," ##+++#++#++#o#","  #o#++#++###o#","   ###++###o##","     #o#o###","      ####"];
+const glyphs={
+s:["00000","00000","01111","10000","01110","00001","11110"],
+a:["00000","00000","01110","00001","01111","10001","01111"],
+j:["00100","00000","01100","00100","00100","00100","00100","00100","11000"],
+g:["00000","00000","01111","10001","10001","10001","01111","00001","01110"]};
+const ctx=$('room').getContext('2d');
+const pixel=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+function sprite(rows,x,y,n,colors){
+ rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(colors[v])pixel(x+i*n,y+j*n,n,n,colors[v])}))
+}
+function decorate(){
+ const t=tick/12;
+ for(const [x,y,k] of [[121,32,2],[195,66,1],[278,21,1],[351,53,2],[226,20,1]]){
+  const bright=Math.sin(t*2+x)>.3;
+  sprite(['0110110','1221111','1211111','1111111','0111110','0011100','0001000'],x,y,k,{1:bright?'#ff86b6':'#c36593',2:bright?'#fff8e7':'#feb3d8'})
+ }
+ for(const [x,y] of [[156,24],[183,37],[263,73],[315,20],[325,67],[365,29],[114,62],[207,24],[241,79],[174,79],[289,60]]){
+  const n=2+Math.round(1.6*Math.sin(t*2.8+x));
+  pixel(x-n,y,2*n+1,1,yellow);pixel(x,y-n,1,2*n+1,yellow);
+  if(n>=3)pixel(x-1,y-1,3,3,'#fffbe0')
+ }
+ for(const [dy,color] of [[2,'#753c6c'],[1,'#d175a0'],[0,pink]]){
+  [...'sajgaj'].forEach((letter,i)=>sprite(glyphs[letter],188+18*i,29+dy,3,{1:color}))
+ }
+ sprite(["0000000","0111110","0121210","1111111","0033300","0033300","0000000"],155,38+3*Math.sin(t*3),3,{1:'#ff94bb',2:'#fff',3:'#e6d5b5'});
+ const x=309+Math.round(3*Math.sin(t*1.4)),y=37+Math.round(4*Math.cos(t*2));
+ const fold=.68+.32*Math.cos(t*4.5);
+ for(const side of [-1,1]){
+  wing.forEach((row,j)=>[...row].forEach((v,i)=>{
+   if(v===' ')return;
+   const shade=v==='#'?'#110f1e':v==='o'?'#fff7dd':j<7?'#ffa531':'#fa7025';
+   pixel(x+side*(1+Math.round(i*fold)),y+j,1,1,shade);
+  }));
+  for(let i=0;i<6;i++)pixel(x+side*Math.ceil(i*.7),y+8-i,1,1,'#e3b5ae')
+ }
+ pixel(x-1,y+8,3,7,'#140e1a');pixel(x,y+15,1,4,'#f4b062');
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let timer;
+function paint(){scene();decorate();tick++}
+function start(){clearInterval(timer);paint();if(!motion.matches&&!document.hidden)timer=setInterval(paint,1000/12)}
+document.addEventListener('visibilitychange',start);
+motion.addEventListener('change',start);start();
+</script></html>
