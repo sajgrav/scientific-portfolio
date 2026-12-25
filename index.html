@@ -2,15 +2,13 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sarah-Jane Gravina · Simulation Labs</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#0c0c12;color:#f6f3fd;font:17px/1.54 Arial,sans-serif;max-width:1230px;padding:0 5%}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#edfc95}header,footer,nav,label{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer,label,h2,.tag,nav{font:14px/1.5 'Courier New',monospace}header{padding:25px 0;border-bottom:1px solid #393740}header strong{font-size:17px}strong b,.tag{color:#d5e876}section{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5%;padding:55px 0 48px}h1{font-size:clamp(38px,4.7vw,72px);line-height:1.04;letter-spacing:-.065em;margin:16px 0 23px}p{color:#c8c6d3;margin:14px 0 0;max-width:57ch}figure{margin:0;min-width:0}canvas{width:100%;display:block;image-rendering:pixelated}label{color:#cac5da;font-size:13px;gap:12px}input{flex:1;min-width:0;accent-color:#d5e876;cursor:pointer}output{color:#d5e876;width:4ch}h2,.tag{letter-spacing:.12em;font-size:13px;text-transform:uppercase}h2{border-bottom:1px solid #393740;padding-bottom:13px;color:#c8c6d3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 45px}article{background:#17171f;border:1px solid #373641;padding:22px;border-radius:12px}svg{width:42px;height:42px;fill:currentColor}h3{font-size:24px;letter-spacing:-.035em;margin:12px 0 15px}article a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #34333e;font-size:16px}article a:after{content:'↗';color:var(--c)}article p,footer{font-size:14px;color:#aaa8ba}footer{border-top:1px solid #393740;padding:20px 0 35px;flex-wrap:wrap}footer nav{color:white}svg{color:var(--c)}@media(max-width:850px){section,.grid{grid-template-columns:1fr;gap:20px}section{padding:34px 0}figure{width:min(100%,410px);margin:auto}header nav{gap:12px}header strong{font-size:14px}header nav{font-size:13px}h1{font-size:clamp(35px,9.3vw,60px)}article{padding:18px}body{font-size:16px}}
+*{box-sizing:border-box}body{margin:auto;background:#0c0c12;color:#f6f3fd;font:17px/1.54 Arial,sans-serif;max-width:1230px;padding:0 5%}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#edfc95}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer,h2,.tag,nav{font:14px/1.5 'Courier New',monospace}header{padding:25px 0;border-bottom:1px solid #393740}header strong{font-size:17px}strong b,.tag{color:#d5e876}section{padding:54px 0 38px}h1{font-size:clamp(38px,4.7vw,72px);line-height:1.04;letter-spacing:-.065em;margin:16px 0 23px}p{color:#c8c6d3;margin:14px 0 0;max-width:100%}h2,.tag{letter-spacing:.12em;font-size:13px;text-transform:uppercase}h2{border-bottom:1px solid #393740;padding-bottom:13px;color:#c8c6d3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 45px}article{background:#17171f;border:1px solid #373641;padding:22px;border-radius:12px}svg{width:42px;height:42px;fill:currentColor}h3{font-size:24px;letter-spacing:-.035em;margin:12px 0 15px}article a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #34333e;font-size:16px}article a:after{content:'↗';color:var(--c)}article p,footer{font-size:14px;color:#aaa8ba}footer{border-top:1px solid #393740;padding:20px 0 35px;flex-wrap:wrap}footer nav{color:white}svg{color:var(--c)}@media(max-width:850px){.grid{grid-template-columns:1fr;gap:20px}section{padding:34px 0}header nav{gap:12px}header strong{font-size:14px}header nav{font-size:13px}h1{font-size:clamp(35px,9.3vw,60px)}article{padding:18px}body{font-size:16px}}
 </style>
-<header><strong><b>✳</b> Simulation Labs</strong><nav><a href="#about">About</a><a href="#labs">Explore ↓</a></nav></header>
+<header><strong><b>✳</b> Simulation Labs</strong><nav><a href="#labs">Explore ↓</a></nav></header>
 <main><section id="about"><div><div class="tag">Biologist · Biochemistry &amp; Ecology</div>
 <h1>Sarah-Jane Gravina</h1>
-<p>My favourite question is “What happens if I change this?” I build interactive simulations to play with ideas from science and maths and explore how interactions shape real-world outcomes.</p>
-<p>I’m especially curious about metabolic biochemistry and how cells sense and respond to biochemical and environmental stress. I also love finding the maths in everyday things, like the way frequencies interact to give a song its sound.</p></div>
-<figure><canvas width="240" height="165" aria-label="A pixel butterfly with symmetrical waves of colour across its wings"></canvas><label>Wing pattern <input type="range" min="1" max="12" value="5" step=".1"><output>5.0</output></label></figure></section>
-<h2 id="labs">Explore the collection</h2><div class="grid">
+<p>Metabolic biochemistry · Biochemical and environmental stress signalling · Applied mathematics</p></div></section>
+<h2 id="labs">Interactive simulations and tools</h2><div class="grid">
 <article style="--c:#d5e876"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h8v2h-1v5l6 9v2H1v-2l6-9V3H6zM9 3v6l-3 5h8l-3-5V3z"/><path d="M2 5h2v2H2zM15 9h2v2h-2z"/></svg>
 <h3>Biochemistry</h3><a href="labs/biochem-lab.html">Biochemist Trainer</a><a href="labs/cell-polarity.html">Cell Polarity Lab</a><a href="labs/lab-maths-tutor.html">Lab Maths Tutor</a></article>
 <article style="--c:#ff92cf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 8h2v5H0zM3 5h2v10H3zM6 1h2v18H6zM9 7h2v6H9zM12 4h2v12h-2zM15 6h2v8h-2zM18 9h2v2h-2z"/></svg>
@@ -18,27 +16,4 @@
 <article style="--c:#be9cff"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h15v18H3zM5 3v14h11V3z"/><path d="M1 5h6v2H1zM1 9h6v2H1zM1 13h6v2H1zM9 6h5v2H9zM9 10h4v2H9z"/></svg>
 <h3>Notebook</h3><a href="notebook.html">Open notebook</a><p>Collect ideas, links and observations. Notes are saved in this browser on this device.</p></article>
 </div></main><footer>Educational simulations · Illustrative results<nav><a href="https://github.com/sajgrav/simulation-labs">GitHub ↗</a><a href="https://www.linkedin.com/in/sarahjanegravina/">LinkedIn ↗</a></nav></footer>
-<script>
-const ctx=document.querySelector('canvas').getContext('2d'),slider=document.querySelector('input');
-function draw(){
-const k=+slider.value;document.querySelector('output').value=k.toFixed(1);
-ctx.clearRect(0,0,240,165);
-for(let x=0;x<240;x+=8)for(let y=0;y<165;y+=8){ctx.fillStyle='#393745';ctx.fillRect(x,y,1,1)}
-for(const [x,y] of [[21,85],[65,13],[182,145],[207,85],[157,12],[49,125]]){ctx.fillStyle='#e4fa84';ctx.fillRect(x-3,y,7,1);ctx.fillRect(x,y-3,1,7)}
-for(let side of [-1,1]){
-ctx.save();ctx.translate(120,82);ctx.scale(side,1);
-for(let y=-77;y<76;y++)for(let x=0;x<108;x++){
-let r=Math.hypot(x,y),a=Math.atan2(y,x),u=(.84*(x-48)-.54*(y+30))/63,v=(.54*(x-48)+.84*(y+30))/24;
-let top=u*u+v*v+.12*Math.sin(x*.23+y*.11),bottom=((x-29+.18*(y-35))/34)**2+((y-30)/36)**2+.08*Math.sin(x*.48+y*.18);
-let d=Math.min(top,bottom),vein=Math.abs(Math.sin(9*a+.012*r)),wave=Math.cos(k*.075*r+3*Math.sin(3*a)),noise=((x*139+y*31+x*y*7)&31)/32;
-if(d<1 && x>2){
-let color=wave+.67*noise;
-ctx.fillStyle=d>.91?'#bda2ff':d>.72||vein<.14?'#32234e':color>1.2?'#fcd2ec':color>.5?'#ed75c1':color>-.2?'#b17afa':'#7050ce';
-if(d>.76&&d<.88&&vein>.85)ctx.fillStyle='#ffd3ea';
-if(Math.hypot(x-39,y-42)<8)ctx.fillStyle=Math.hypot(x-39,y-42)<5?'#272035':'#d5e876';
-ctx.fillRect(x,y,1,1)}
-}
-ctx.fillStyle='#efdfef';ctx.fillRect(0,-12,2,37);for(let i=0;i<25;i++)ctx.fillRect(Math.round(i*i/40),-12-i,1,2);ctx.fillRect(14,-37,3,3);ctx.restore()}
-}
-slider.oninput=draw;draw()
-</script></html>
+</html>
