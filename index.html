@@ -90,8 +90,8 @@ function decorate(){
   [...'sajgaj'].forEach((letter,i)=>sprite(glyphs[letter],188+18*i,29+dy,3,{1:color}))
  }
  sprite(["0000000","0111110","0121210","1111111","0033300","0033300","0000000"],155,38+3*Math.sin(t*3),3,{1:'#ff94bb',2:'#fff',3:'#e6d5b5'});
- const x=309+Math.round(3*Math.sin(t*1.4)),y=37+Math.round(4*Math.cos(t*2));
- const fold=.68+.32*Math.cos(t*4.5);
+ const x=312+Math.round(2*Math.sin(t*1.4)),y=37+Math.round(4*Math.cos(t*2));
+ const fold=.62+.28*Math.cos(t*4.5);
  for(const side of [-1,1]){
   wing.forEach((row,j)=>[...row].forEach((v,i)=>{
    if(v===' ')return;
