@@ -1,0 +1,357 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EcoSim • Paper Daisy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background-color:#171323;background-image:linear-gradient(#40304750 1px,transparent 1px),linear-gradient(90deg,#40304750 1px,transparent 1px),radial-gradient(ellipse at top,#492039,transparent 80%);background-size:24px 24px,24px 24px,auto;color:#22192a;font:16px/1.4 Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:1200px;margin:auto;padding:16px}button,select,input,textarea{font:inherit;color:inherit}button,select,.win{background:#eae7e2;border:2px solid;border-color:white #312539 #312539 white;box-shadow:inset -1px -1px #998f99,inset 1px 1px #f8f7f5}button,select{padding:7px 12px;cursor:pointer;font-weight:bold;font-size:14px;min-height:38px}button:enabled:hover,summary:hover{background:#fff591}button:active,button.on{border-color:#40364b white white #40364b;background:#d5ff74}button:disabled{opacity:.52;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #176cc2;outline-offset:1px}select{appearance:none;background:#fffdf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0L5 6 10 0' fill='%23271932'/%3E%3C/svg%3E") no-repeat right 9px center/10px;padding-right:26px;max-width:100%}
+.win{padding:5px;min-width:0;box-shadow:3px 4px #100b19,inset -1px -1px #968a94}
+h1,h2,.line,nav,footer,.actions,.flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}h1,h2{background:linear-gradient(100deg,#bd115a,#d52071 66%,#ee5195);color:white;margin:0;padding:6px 10px;text-shadow:1px 1px #7e0f41}h1{font-size:25px;letter-spacing:-1px}h1 small{font:14px monospace;letter-spacing:0}h2{font-size:16px}h2 small{font: bold 14px monospace;background:#68123d;padding:1px 6px} .right,h2 small{margin-left:auto}
+nav{padding:7px 1px}nav button{flex:1}nav button:last-child{flex:none}.brand{font-size:23px;color:#fff975}.flex{justify-content:space-between}.line{margin:8px 0}.layout{display:grid;grid-template-columns:1.58fr 1fr;gap:10px}.screen{border:2px solid;border-color:#55465d white white #55465d;background:#20162d;color:#fff}
+#land svg,#chart svg{width:100%;display:block}#land{position:relative;overflow:hidden}#land:after{content:'';position:absolute;inset:0;pointer-events:none;background:none}
+.hud{display:flex;justify-content:space-between;color:#d5ff74;font:bold 14px monospace;padding:9px;gap:6px;flex-wrap:wrap}.hud span:last-child{color:#ffeb79}.goal{background:#fff6ae;padding:9px 10px;margin:5px 0;border-left:4px solid #f2b623;font-size:15px}.actions>*{flex:1}.go{background:#cefa74}.water{background:#bde5ff;color:#124576}.hot{background:#ffb3d4}.panel{padding:10px 9px;background:#fffef7;min-height:380px;border:2px inset #ddd}.tabs{display:flex;gap:3px;margin:6px 0}.tabs button{flex:1;padding:6px 3px}
+label{display:block;font-size:15px;font-weight:bold;margin:8px 0}output{float:right;font: bold 15px monospace;padding:1px 5px;background:#efebed}input[type=range]{width:100%;margin:2px 0;display:block;accent-color:#bc2463;height:23px;cursor:pointer}.blue{color:#125089}.blue output{background:#d9f0ff}.blue input{accent-color:#207bbe}input[type=checkbox]{accent-color:#bd115a;width:18px;height:18px;vertical-align:middle}
+label select{display:block;width:100%;margin-top:4px}p{margin:8px 0}summary{font-weight:bold;cursor:pointer;padding:7px 3px}details{border-top:1px solid #b5a6b6;margin-top:6px}small,.minor,footer{font-size:14px}.minor{color:#514759}.mini{font-size:13px}.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:5px 0}.readings div{padding:7px;background:#fcfff1;border:1px inset white;font-size:14px}.readings b{display:block;font: bold 18px monospace}.readings i{display:block;height:7px;background:#ddd;margin-top:4px}.readings em{display:block;height:100%;background:#87b629}.readings div:first-child em{background:#3295de}.readings div:last-child em{background:#dc3680}
+#feedback{background:#e0f6b1;padding:9px;font-size:15px;margin-top:5px;min-height:64px}footer{padding:6px 3px 0}#outcome{background:#fff39c;border:2px inset white;padding:12px;margin:6px 0}dialog{width:min(710px,96vw);max-height:90vh;border:3px outset white;background:#eeece9;color:#21152a;padding:5px}dialog::backdrop{background:#1b102b99}.article{padding:12px;background:#fffef9}a{color:#932158}h3{margin:9px 0 4px;font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px;border-bottom:1px solid #c9becb;text-align:right}td:first-child,th:first-child{text-align:left}.bug{display:flex;align-items:center;gap:6px;margin:5px 0}.bug b{margin-right:auto;font-size:14px}.bug button{min-width:36px;padding:4px}.bug svg{width:34px;height:30px}.fly{animation:hoverbug 3.7s ease-in-out alternate infinite;transform-box:fill-box;transform-origin:center}@keyframes hoverbug{to{transform:translate(13px,-12px) rotate(9deg)}}.rain{animation:fall .7s linear infinite}@keyframes fall{to{transform:translate(var(--shift),28px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:5px}.panel{min-height:0}.actions{position:sticky;bottom:0;z-index:2;background:#eae7e2}button,select{padding:6px 7px}h1 small{font-size:13px}.readings div{padding:4px;font-size:13px}.readings b{font-size:15px}.hud{font-size:13px}.tabs button{min-height:42px}.goal{font-size:14px}nav{gap:3px}.win{padding:3px}.layout{gap:6px}h1{font-size:21px}#playbar{position:sticky;top:0;z-index:3;background:#eae7e2;padding:3px 0}#playbar button{font-size:14px;padding:6px 2px}.article{padding:7px}}
+</style>
+<main><a href="../index.html#greenhouse" style="display:inline-block;color:#e0f6b1;padding:4px 2px 10px;font:14px monospace">← simulation labs</a><div class="win"><h1><span class="brand">✿</span> EcoSim <small>/ Paper Daisy</small><span class="right" aria-hidden="true">✧ ♡</span></h1>
+<nav><button id="game" class="on">Game</button><button id="research">Research</button><button id="guide">Field guide</button><button id="restart">New run</button></nav>
+<div id="playbar" class="actions"><button class="water" id="pour">Water +8 mm</button><button id="step">1 day</button><button class="go" id="week">7 days</button><button id="auto">Play</button></div>
+<div id="outcome" hidden role="status"></div>
+<div class="layout" style="margin-top:7px"><section class="win"><h2 id="name"></h2><div class="screen"><div class="hud" id="hud"></div><div id="land"></div><div class="hud" id="sky"></div></div>
+<div class="readings" id="read"></div>
+<div class="goal" id="goal"></div><div id="feedback" aria-live="polite"></div>
+</section><section class="win"><h2>Field station <small id="budget"></small></h2>
+<div class="tabs" id="tabs"></div><div class="panel" id="panel"></div>
+</section></div><footer>Illustrative model · synthetic weather <button class="right" id="csv">Export CSV</button></footer>
+</div></main>
+<dialog id="modal"><h2><span id="title"></span><button class="right" onclick="$('modal').close()">Close</button></h2><div class="article" id="article"></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),round=x=>Math.round(x*10)/10
+const species=['Xerochrysum bracteatum','Brachyscome multifida'],common=['Golden everlasting','Cut-leaf daisy']
+const insects=['Native bee','Honeybee','Hoverfly','Grass blue','Ant']
+const defaults={sp:0,scenario:0,temp:0,rain:100,sun:100,rh:0,co2:420,wind:2,drain:55,ph:6.5,salt:0,fert:90,feed:0,shade:0,weekly:0,chew:0,bugs:[1,0,1,0,0],sugar:30,ring:0,donor:1,holes:0,larceny:0,seed:17}
+function start(){return {day:0,w:48,tank:144,gdd:0,root:0,shoot:0,health:100,stage:0,bloom:0,visits:0,transfer:0,poll:0,theft:0,rob:0,stolen:0,nectar:0,pollen:0,seed:0,viable:0,bank:0,stress:0,drank:0,water:0,drain:0,runoff:0,evap:0,trans:0,gain:0,vpd:0,open:0,resp:0,loss:0,sites:0,damage:0,used:0,food:0,fed:0,by:[0,0,0,0,0]}}
+const stages=['Seed','Seedling','Leaf growth','Flowering','Seed fill','Mature','Lost']
+function rand(seed,d,k){let x=(seed*100003+d*7919+k*110351)|0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296}
+function weather(c,d){
+ const u=k=>rand(c.seed,d,k),season=Math.sin((d-32)*.022),wet=u(1)<.30,hot=c.scenario==1?3:0,pulse=c.scenario==2&&((d>=32&&d<=39)||(d>=58&&d<=62)),storm=c.scenario==3&&d%13===0
+ const T=round(18+4*season+8*(u(2)-.5)+hot+(pulse?15:0)+c.temp)
+ const R=round((storm?55:wet&&!pulse?(4+u(3)*13)*(hot?.55:1):0)*c.rain/100)
+ const RH=clamp(Math.round(62+16*(u(4)-.5)+(R?17:0)-hot*2-(pulse?25:0)+c.rh),5,100)
+ const I=round((17+4*season+4*u(5))*(R?.52:1)*c.sun/100)
+ return {T,R,RH,I}
+}
+function advance(prev,c,manual=0,lab=false){
+ if(prev.day>=100||prev.stage>=5)return prev
+ let s={...prev,by:[...prev.by]},d=++s.day,{T,R,RH,I}=weather(c,d)
+ let light=I*(1-c.shade/100),vpd=.6108*Math.exp(17.27*T/(T+237.3))*(1-RH/100)
+ let water=Math.min(lab?Infinity:s.tank,manual+((d-1)%7===0?c.weekly:0));s.used+=water;if(!lab)s.tank-=water
+ let pool=s.w+R+water,runoff=Math.max(0,pool-90);pool-=runoff
+ let drain=Math.max(0,pool-58)*c.drain/100;pool-=drain
+ let canopy=1-Math.exp(-s.shoot/19),dry=clamp((pool-6)/(30-7*clamp(s.root/14))),air=clamp((92-pool)/25),salt=1/(1+(c.salt/5)**2),heat=Math.exp(-(((T-22)/14)**2))
+ let open=dry*air*salt/(1+.42*Math.max(0,vpd-1)),demand=(light*.135+vpd*.94)*(1+c.wind*.045)
+ let evap=Math.min(pool,demand*(.47-.34*canopy)*clamp(pool/15)),trans=Math.min(pool-evap,demand*canopy*open)
+ s.w=pool-evap-trans
+ let nutrition=clamp((c.fert+s.food)/100)*Math.exp(-.12*(c.ph-6.5)**2)
+ s.food=Math.max(0,s.food-.5-drain*.1)
+ let stress=clamp(1-open*heat*(.35+.65*nutrition)),stressLight=clamp(light/25-open*heat)
+ let gain=light*.48*canopy*.62*heat*open*nutrition*(c.co2/(c.co2+240))/(420/660)*s.health/100
+ let resp=(s.root+s.shoot)*.012*2**((T-20)/10)
+ let loss=s.shoot*c.chew/100
+ Object.assign(s,{water,drain,runoff,evap,trans,gain,resp,loss,vpd,open,stress,stressLight,light,T,R,RH,I})
+ let degree=clamp(T-7,0,19)*clamp((42-T)/12)
+ if(!s.stage){
+  s.open=0;s.stressLight=0;s.stress=0
+  s.gdd+=degree*dry*air*salt
+  if(s.gdd>=45){s.stage=1;s.root=.65;s.shoot=1.65}
+  return s
+ }
+ s.health=clamp(s.health+1.4-5.5*stress**2-1.6*stressLight-(T>34?3:0),0,100)
+ s.gdd+=degree
+ let available=gain-resp,share=.26+.22*(1-dry),repro=s.stage>=3?Math.max(0,available)*.48:0
+ s.root=Math.max(0,s.root+(available-repro)*share)
+ s.shoot=Math.max(0,s.shoot+(available-repro)*(1-share)-loss)
+ s.bank+=repro
+ if(s.health<=0||s.shoot<.12){s.stage=6;s.health=0;return s}
+ if(s.stage===1&&s.gdd>=145&&s.shoot>=3)s.stage=2
+ if(s.stage===2&&s.gdd>=410&&s.shoot>=11){s.stage=3;s.bloom=d;s.sites=clamp(Math.floor(s.shoot*2),20,100)}
+ if(s.stage===3&&d-s.bloom>=25)s.stage=4
+ if(s.stage===3&&d>s.bloom){
+  const u=k=>rand(c.seed,d,k+80)
+  s.nectar=Math.min(16,s.nectar+open*heat*6+2.5)
+  s.pollen=Math.min(20,s.pollen+s.sites/10)
+  let order=[]
+  c.bugs.forEach((n,i)=>{for(let j=0;j<n;j++)order.push([i,i*10+j])})
+  order.sort((a,b)=>u(a[1])-u(b[1]))
+  for(let [i,id] of order){
+   let f=k=>u(100+id*12+k)
+   let reward=c.sugar===0?.67:c.sugar===30?1:[1.08,1.08,.84,.84,1][i]
+   let chance=.84*reward*(R>6?.38:1)*Math.exp(-(((T-23)/16)**2))*(c.ring?1.18:1)*(s.nectar>0?1:.25)
+   if(f(1)>=clamp(chance))continue
+   s.visits++;s.by[i]++
+   let hole=c.holes&&f(2)<.38&&s.nectar>0
+   let contact=!hole&&f(3)<[.86,.78,.65,.48,.24][i]*(1-c.larceny/100)
+   let sip=Math.min(s.nectar,[2,2.5,1.5,2,1][i])
+   s.nectar-=sip;s.drank+=sip
+   if(hole){s.rob++;continue}
+   if(!contact&&sip>0)s.theft++
+   if(!contact&&s.pollen>=1&&f(4)<.35){s.stolen++;s.pollen--}
+   if(contact){
+    s.pollen=Math.max(0,s.pollen-1)
+    if(f(5)<.83){s.transfer++
+     if(c.donor&&f(6)<(c.ring?.83:.64))s.poll+=Math.min(s.sites-s.poll,1+Math.floor(f(7)*4))}
+   }
+  }
+ }
+ if(s.stage===4){
+  s.seed=Math.min(s.poll,Math.floor(s.bank*1.6))
+  if(d-s.bloom>=39){s.stage=5;s.viable=Math.floor(s.seed*s.health/100*.9)}
+ }
+ return s
+}
+let c=structuredClone(defaults),s=start(),lab=false,tab=0,history=[],manual=0,timer=null,paired=null,gen=1
+const end=()=>s.day>=100||s.stage>=5
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+function bug(i){
+ const wing='<ellipse rx="8" ry="5" cx="-5" cy="-7" fill="#d4faff" stroke="#774881" transform="rotate(26)"/><ellipse rx="7" ry="4" cy="-7" fill="#fff"/>'
+ if(i===3)return '<g stroke="#281843" stroke-width="1.6">'+[-1,1].map(a=>'<g transform="scale('+a+' 1)"><path d="M0 0Q-20 -24 -17 -6Q-16 0 -8 1Q-19 8 -9 12Q-3 14 0 0" fill="#7284ff"/><path d="M-14 -7L-3 0 -7 8" stroke="#b8edff"/><circle cx="-10" cy="-6" r="2" fill="#fcd0ff"/></g>').join('')+'<path d="M0 8V-6L5 -12M0 -5L-6 -12"/></g>'
+ if(i===4)return '<g fill="#241933" stroke="#120d1e" stroke-width="2"><path d="M-6 -7L5 7M-6 6L6 -7M-8 0H10M8 0L14 -7"/><circle r="4"/><circle r="4" cx="8"/><ellipse cx="-8" rx="6" ry="5"/></g>'
+ return '<g stroke="#2c172a" stroke-width="1.5">'+wing+'<ellipse rx="11" ry="'+(i===2?4:7)+'" fill="'+['#eba142','#fff06a','#ffcb31'][i]+'"/><path d="M-5 -5V5M2 -6V6" stroke-width="3"/><circle cx="9" r="6" fill="#311932"/><circle cx="11" cy="-2" r="2" fill="white"/><path d="M10 -4L14 -10M-2 4L-6 10M4 4L7 10"/></g>'
+}
+function flower(x,y,size,blue=false){
+ return `<g transform="translate(${x} ${y}) rotate(${(x%15)-8}) scale(${size} ${size*.88})">`+
+ rep(blue?2:4,j=>rep(blue?16:21,i=>`<g transform="rotate(${i*360/(blue?16:21)+j*10}) scale(${1-j*.13-rand(x,i,j)*.08})"><path d="M-1 0 Q-10 -24 -2 -40 Q0 ${blue?-44:-50} 2 -40 Q10 -21 1 0" fill="${blue?['#7461c6','#b1a4ff'][j]:['#df780e','#f7a313','#ffce24','#ffe751'][j]}" stroke="${blue?'#6452ba':'#ce7d12'}" stroke-width=".6"/><path d="M0 -40L2 -18L0 -7Z" fill="#fff" opacity=".43"/></g>`))+
+ '<circle r="14" fill="#b56214"/>'+rep(79,i=>`<circle cx="${Math.cos(i*2.4)*Math.sqrt(i)*1.5}" cy="${Math.sin(i*2.4)*Math.sqrt(i)*1.5}" r="1.5" fill="${['#ffc22d','#e5860a','#ffe884'][i%3]}"/>`)+'</g>'
+}
+function landscape(){
+ const g=clamp(s.shoot/48),h=42+g*147,wet=s.w/90
+ const {T,R,I,RH}=s.day?s:weather(c,1),rain=R>0,storm=R>=22
+ const cloud=clamp((RH-55)/65+(18-I)/28,.06,1),sky=storm?'Heavy rain':rain?'Rain':cloud>.67?'Cloudy':T>=32?'Hot sunshine':cloud>.3?'Partly cloudy':'Sunny'
+ const grad=(id,top,bottom)=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`
+ let a=`<svg viewBox="0 0 680 405" role="img" aria-label="${common[c.sp]} · ${stages[s.stage]} · ${sky} · soil and roots"><defs>
+ ${grad('air',storm?'#435668':rain?'#748c9e':cloud>.67?'#84a8c2':'#388ce0',rain?'#d5e1e8':T>=32?'#fff3c6':'#dff5ff')}
+ ${grad('cloud',storm?'#adb8c0':rain?'#e2e9ed':'#fff',storm?'#596f7e':rain?'#8a9caa':'#dbeafa')}
+ ${grad('field',wet<.19?'#c1ac60':'#a5b96c',wet<.19?'#947039':'#5c8033')}
+ ${grad('earth',wet>.7?'#553a28':'#94613b','#432c22')}
+ ${grad('leaf',s.stage===6?'#a98a42':s.health<48?'#b7ac37':'#91bc45',s.stage===6?'#664326':s.health<48?'#80752b':'#276534')}
+ <radialGradient id="sun"><stop stop-color="#fffef5"/><stop offset=".19" stop-color="#fffef5"/><stop offset=".26" stop-color="#fffcdb" stop-opacity=".63"/><stop offset="1" stop-color="#fffcdb" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="1.6"/></filter>
+ <clipPath id="above"><rect width="680" height="303"/></clipPath>
+ </defs><rect width="680" height="305" fill="url(#air)"/>`
+ if(!rain)a+=`<circle cx="544" cy="71" r="${T>32?118:92}" fill="url(#sun)" opacity="${1-.75*cloud}"/>`
+ a+='<g filter="url(#blur)">'+rep(rain?10:6,i=>{
+ const scale=(rain?1.7:.45+cloud*.88)*(.7+rand(7,i,3)*.6)
+ return `<g transform="translate(${((i*184+Math.floor(s.day/2)*7)%930)-110} ${i%2?95+i*6:35+i*4}) scale(${scale})" opacity="${rain?.94:.52+cloud*.44}"><path d="M-108 17 Q-101 1 -72 3 Q-68 -18 -42 -12 Q-17 -66 21 -32 Q41 -27 43 -9 Q62 -21 80 3 Q107 3 118 19 Q-2 32 -108 17" fill="url(#cloud)"/></g>`
+ })+'</g>'
+ a+='<path d="M0 193L54 162L92 176L167 143L214 160L247 159L335 199L402 175L446 167L498 177L574 146L680 184V245H0" fill="#7c9eaf"/><path d="M0 168Q56 180 103 178T277 210Q357 216 470 190T680 179V246H0" fill="#547e7f"/><path d="M0 209Q127 189 338 219T680 199V310H0" fill="url(#field)"/>'
+ a+='<g filter="url(#blur)">'+rep(68,i=>`<ellipse cx="${i*10.5}" cy="${212+Math.sin(i/11-1)*11}" rx="${7+i%8}" ry="${4+rand(4,i,5)*13}" fill="${['#547347','#688451','#476644'][i%3]}"/>`)+'</g>'
+ for(let [x,y,z] of [[135,241,.44],[565,238,.61],[648,262,.99],[44,271,1.14]]){
+ a+=`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-7 0Q-4 -34 -12 -66L-52 -108L-42 -104L-14 -79L-18 -132L-12 -128L-5 -77L21 -110L29 -148L32 -146L26 -109L61 -129L57 -120L24 -102L-3 -61L5 0Z" fill="#786d52"/><path d="M-4 0L-8 -65L-14 -78M-8 -66L19 -101" stroke="#cebea0" stroke-width="3" fill="none"/>`+
+ rep(8,j=>`<g transform="translate(${Math.cos(j*2.4)*55} ${-121+Math.sin(j*2.4)*29})">`+rep(17,k=>`<ellipse cx="${rand(j,k,2)*55-28}" cy="${rand(j,k,5)*35-15}" rx="${8+k%11}" ry="${5+k%8}" fill="${['#355e43','#4b7153','#628158','#7e995c'][k%4]}" opacity=".9"/>`)+'</g>')+'</g>'
+ }
+ a+='<rect y="302" width="680" height="103" fill="url(#earth)"/>'+rep(430,i=>`<ellipse cx="${i*71%680}" cy="${303+rand(7,i,5)*102}" rx="${1+i%4}" ry="${.6+i%2}" fill="${i%2?'#e5bb83':'#261610'}" opacity=".3"/>`)
+ a+=rep(480,i=>{let x=i*97%681,y=236+rand(6,i,8)*69,z=(y-230)/75;return `<path d="M${x} ${y}q0 ${-z*13} ${i%21-10} ${-z*(12+i%18)}l${12-i%21} ${z*(12+i%18)}" fill="${(wet<.19?['#a27837','#dec681','#916a31']:['#4f721e','#c3cb64','#335823'])[i%3]}"/>`})
+ a+='<ellipse cx="338" cy="298" rx="92" ry="7" fill="#382919" opacity=".24"/>'
+ if(c.ring)for(let x of [87,155,518,602])a+='<path d="M'+x+' 307v-64" stroke="#365924" stroke-width="4"/>'+flower(x,243,.62,c.sp)
+ if(!s.stage)a+='<g transform="translate(340 318) rotate(38)"><ellipse rx="5" ry="11" fill="#ffdb86" stroke="#aa6247" stroke-width="2"/><path d="M0 -8L-12 -25M0 -8V-29M0 -8L12 -25" stroke="white" stroke-width="2"/></g><path d="M306 296l-8 -75" stroke="#ae7943" stroke-width="6"/><g transform="rotate(-5 300 221)"><rect x="253" y="205" width="96" height="34" rx="2" fill="#fff6d2" stroke="#bd975c"/><text x="301" y="227" text-anchor="middle" font-size="15" fill="#423622">Day 0 · Seed</text></g>'.replace("Day 0","Day "+s.day)
+ else{
+ a+=rep(11,i=>{let x=340+(i-5)*20*clamp(s.root/13,.13,1),y=315+clamp(s.root/10,.12,1)*(81-Math.abs(i-5)*7)
+ return `<path d="M340 300Q${x} ${306+rand(3,i,1)*23} ${x} ${y}l${i%2?9:-9} 6M${x} ${y}q${i<5?-9:9} -5 ${i<5?-15:15} 2" stroke="#f5dbac" fill="none" stroke-width="${i===5?3:1.3}"/>`})
+ let top=301-h
+ a+=`<path d="M340 303Q325 ${300-h*.55} 340 ${top}" stroke="#41722c" stroke-width="6" fill="none"/>`
+ let count=4+Math.floor(g*11)
+ a+=rep(count,i=>{let frac=i/count,x=340-27*frac*(1-frac),y=297-frac*(h-18)
+ return `<g transform="translate(${x} ${y}) scale(${i%2?1:-1} 1) rotate(${(s.health<40?19:-10)-frac*34+8*Math.sin(i)}) scale(${(.39+g*.83)*(1-frac*.49)})"><path d="M0 0Q25 -29 87 -13Q57 6 0 0" fill="url(#leaf)" stroke="#416729" stroke-width="1.3"/><path d="M0 0Q35 -11 84 -13" stroke="#c1d778" stroke-width="1.5" fill="none"/></g>`})
+ if(s.stage>=3&&s.stage!==6){
+ for(let i of [0,-1,1]){
+ let x=340+i*102,y=top+Math.abs(i)*49
+ if(i)a+='<path d="M339 273Q'+x+' 220 '+x+' '+y+'" stroke="#375c24" fill="none" stroke-width="5"/>'
+ a+=s.stage===3?flower(x,y,i?.88:1.22,c.sp):'<circle cx="'+x+'" cy="'+y+'" r="23" fill="#ae6e3e"/>'+rep(29,j=>'<circle cx="'+(x+Math.sin(j*2.4)*Math.sqrt(j)*4)+'" cy="'+(y+Math.cos(j*2.4)*Math.sqrt(j)*4)+'" r="3" fill="#fff3c9"/>')
+ }
+ if(s.stage===3&&s.day>s.bloom)c.bugs.forEach((n,i)=>a+=rep(n,j=>'<g transform="translate('+(153+i*86+j*16)+' '+(top-33+((i+j)*57)%93)+')"><g class="fly" style="animation-delay:-'+(i+j)+'.3s">'+bug(i)+'</g></g>'))
+ }
+ }
+ if(rain){
+ const slant=2+c.wind*1.6
+ a+=`<g clip-path="url(#above)"><rect width="680" height="304" fill="#385776" opacity="${storm?.3:.13}"/><g class="rain" style="--shift:-${slant*2}px;animation-duration:${storm?.25:.45}s">`+rep(Math.min(370,Math.round(55+R*8)),i=>`<path d="M${rand(3,i,9)*730} ${rand(4,i,5)*337-32}l-${slant} 14" stroke="#e2f5ff" opacity="${.25+rand(i,3,2)*.48}" stroke-width="1.3"/>`)+'</g></g>'
+ }
+ $('land').innerHTML=a+'</svg>'
+ $('land').dataset.sky=sky
+}
+const scenarios=['Spring','Warmer & drier','Two heatwaves','Heavy downpours']
+const tabs=['Climate','Plant','Insects','Results']
+const opts=(k,name,a)=>'<label>'+name+'<select id="'+k+'" onchange="edit(this)" '+(k==='sp'&&s.day?'disabled':'')+'>'+a.map((n,i)=>'<option value="'+i+'" '+(c[k]==i?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
+function slider(k,n,min,max,step=1,u='',blue=false){return '<label class="'+(blue?'blue':'')+'"><output id="o'+k+'">'+c[k]+u+'</output>'+n+'<input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+c[k]+'" data-unit="'+u+'" oninput="edit(this)"></label>'}
+function tick(k,n){return '<label><input type="checkbox" id="'+k+'" '+(c[k]?'checked':'')+' onchange="edit(this)"> '+n+'</label>'}
+function edit(el){let k=el.id;c[k]=el.type==='checkbox'?+el.checked:+el.value;if($('o'+k))$('o'+k).textContent=c[k]+el.dataset.unit;paired=null;display(false);if(k==='sp')panel()}
+function count(i,d){c.bugs[i]=clamp(c.bugs[i]+d,0,4);paired=null;panel();display(false)}
+function panel(){
+ $('tabs').innerHTML=tabs.map((n,i)=>'<button onclick="choose('+i+')" class="'+(i===tab?'on':'')+'">'+n+'</button>').join('')
+ let html=''
+ if(!tab)html=opts('scenario','Season',scenarios)+'<div class="goal" id="forecast"></div>'+slider('weekly','Weekly irrigation',0,28,1,' mm',true)+slider('shade','Shade cloth',0,90,5,'%')+'<div class="minor">Water is applied on days 1, 8, 15 and so on. Shade reduces incoming light and evaporative demand.</div><details><summary>Adjust weather</summary>'+slider('temp','Temperature shift',-12,16,1,' °C')+slider('rain','Rainfall multiplier',0,250,5,'%',true)+slider('rh','Humidity shift',-45,35,1,' pts',true)+slider('sun','Sunlight multiplier',10,150,5,'%')+slider('wind','Wind speed',0,12,1,' m/s')+slider('co2','CO₂',200,1000,10,' ppm')+slider('seed','Weather sequence',1,99)+'</details>'
+ if(tab===1)html=opts('sp','Choose before day 1',common)+'<p class="minor">Both daisies share one growth model. Each run follows a single reproductive cycle.</p>'+slider('drain','Drainage above 58 mm',0,100,5,'% / day',true)+slider('fert','Mineral supply',0,100,5,'%')+'<button onclick="feed()" '+(end()||s.fed>=3?'disabled':'')+'>Add nutrients · '+(3-s.fed)+' left</button> <small>Boost +'+round(s.food)+'</small><details><summary>Soil & herbivory</summary>'+slider('ph','Soil pH',4,9,.1)+slider('salt','Salinity',0,12,.5,' dS/m')+slider('chew','Daily shoot loss',0,8,.5,'%')+'</details><div id="plantstats" class="goal">Roots '+round(s.root)+' · Shoots '+round(s.shoot)+'<br>Reproductive reserve '+round(s.bank)+'<br><small>Relative biomass units</small></div>'
+ if(tab===2)html='<b>Floral visitors</b><p class="minor">Choose up to four daily visit opportunities per group. Visits begin the day after flowers open.</p>'+insects.map((n,i)=>'<div class="bug"><svg aria-hidden="true" viewBox="-20 -17 40 34">'+bug(i)+'</svg><b>'+n+'</b><button aria-label="Remove '+n+'" onclick="count('+i+',-1)" '+(!c.bugs[i]?'disabled':'')+'>−</button>'+c.bugs[i]+'<button aria-label="Add '+n+'" onclick="count('+i+',1)" '+(c.bugs[i]===4?'disabled':'')+'>+</button></div>').join('')+tick('donor','Compatible pollen available')+tick('ring','Ring of same-species flowers')+'<details><summary>Rewards & feeding behaviour</summary><label>Sucrose supplement · 2.5 µL per day<select id="sugar" onchange="edit(this)">'+[0,30,50].map(x=>'<option value="'+x+'" '+(x===c.sugar?'selected':'')+'>'+(x?x+'% w/v':'Water control')+'</option>').join('')+'</select></label>'+slider('larceny','Reduce floral contact',0,100,5,'%')+tick('holes','Allow nectar robbery via holes')+'<small>Hypothetical access route. Normal entry without contact counts as theft when nectar is taken.</small></details><div id="tally" class="goal"></div>'
+ if(tab===3)html=results()
+ if(lab&&tab!==3)html+='<div class="line"><button class="go" onclick="compare()">Compare two seasons</button></div><small>Reference versus your settings from day 1. Same weather sequence, unlimited water supply. One-off actions excluded.</small>'
+ $('panel').innerHTML=html;live()
+}
+function choose(i){if(i===3)stop();tab=i;panel()}
+function feed(){if(!end()&&s.fed<3){s.fed++;s.food+=20;display();$('feedback').textContent='Added 20 mineral supply points. Supply is capped at 100% and the boost fades with time and drainage.'}}
+function live(){
+ if($('forecast')){let n=weather(c,s.day+1);$('forecast').innerHTML=end()?'Season complete.': '<b>Next day</b> · '+n.T+' °C · '+n.RH+'% RH<br>Rain '+n.R+' mm · Sun '+n.I+' MJ/m²'}
+ if($('tally'))$('tally').innerHTML='Visits '+s.visits+' · Transfers '+s.transfer+'<br>Pollinated florets '+s.poll+' · Theft '+s.theft+' · Robbery '+s.rob
+}
+function advice(){
+ if(s.day===100&&s.stage<5)return 'Day 100 reached. Inspect the season in Results.'
+ if(s.stage===3&&s.day===s.bloom)return 'First bloom! Choose your visitors now, then press Play to begin pollination.'
+ if(s.stage===5)return "Maturity reached. Compare visits, pollen delivery and filled seeds in Results."
+ if(s.stage===6)return 'Sustained stress or tissue loss ended this run. Check the soil and growth history in Results.'
+ if(!s.stage)return s.w<12?'The seed bed is dry. Water it to restart germination.':'Warmth and moisture drive germination. Choose a season, then advance seven days.'
+ if(s.stage===3&&(!c.donor||!c.bugs.some(Boolean)))return 'No compatible delivery possible. Check visitors and pollen availability under Insects.'
+ if(s.w>72)return 'Water is displacing air in the root zone. Increase drainage or reduce irrigation.'
+ if(s.w<23)return 'Dry soil is restricting stomatal opening. Add water or schedule irrigation before the next hot spell.'
+ if(s.T>32)return 'Heat is limiting carbon gain. Shade may conserve water, but it also reduces light.'
+ 
+ if(s.stage===3)return 'Flowers are open. Check the Insects tab. Visits can remove nectar without delivering compatible pollen.'
+ if(s.stage===4)return 'Seed filling draws on the reproductive reserve. Maintain water and light until maturity.'
+ if(s.gain<s.resp+s.loss)return 'Daily losses exceed carbon gain. Check light, mineral supply and herbivory.'
+ return 'Growth is progressing. Watch soil water and choose visitors before flowering.'
+}
+function display(refresh=true){
+ $('name').innerHTML=common[c.sp]+'<small>'+stages[s.stage]+'</small>'
+ $('hud').innerHTML='<span>DAY '+s.day+' / 100</span><span>'+species[c.sp]+'</span>'
+ $('sky').innerHTML=s.day?'<span>'+s.T+' °C · '+s.RH+'% RH · '+s.R+' mm rain</span><span>VPD '+s.vpd.toFixed(2)+' kPa</span>':'<span>DAY 0 · SCENARIO</span><span>'+scenarios[c.scenario]+'</span>'
+ landscape()
+ $('sky').firstElementChild.prepend($('land').dataset.sky+' · ')
+ $('read').innerHTML=[['Soil water',round(s.w)+' mm',s.w/90],['Condition',Math.round(s.health)+'%',s.health/100],['Biomass',round(s.root+s.shoot+s.bank),(s.root+s.shoot+s.bank)/150],[s.stage===5?'Viable':'Seeds',s.stage===5?s.viable:s.seed,(s.stage===5?s.viable:s.seed)/Math.max(1,s.sites)]].map(([n,v,x])=>'<div>'+n+'<b>'+v+'</b><i><em style="width:'+score(x)+'%"></em></i></div>').join('')
+ $('budget').textContent=(lab?'∞':s.tank)+' mm left'
+ $('goal').innerHTML=lab?'<b>Research mode</b> · Compare your settings with a reference season.':'<b>Generation '+gen+'</b> · Mature with 20 viable seeds by day 100. '+(manual?'Queued '+manual+' mm.':s.stage<3?(c.weekly?'Weekly irrigation '+c.weekly+' mm.':'Try 8 mm weekly.'):'Pollinated '+s.poll+' of '+s.sites+' florets.')
+ $('feedback').textContent=advice()
+ $('pour').textContent=manual?'Queued '+manual+' mm':'Water +8 mm'
+ for(let k of ['step','week','auto','pour'])$(k).disabled=end()||(k==='pour'&&(manual>=40||(!lab&&s.tank<=manual)))
+ $('outcome').hidden=!end()
+ if(end()){
+  stop()
+  $('outcome').innerHTML='<b>'+(s.stage===5?(lab?'Mature plant':s.viable>=20?'Season won!':'Target missed'):s.stage===6?'Plant lost':'Season ended before maturity')+'</b> · '+s.viable+' viable seeds from '+s.poll+' pollinated florets. '+(s.viable?'<button onclick="nextGen()">Sow next generation</button>':'')+' <button onclick="choose(3)">Review run</button>'
+ }
+ if(refresh&&tab===3){let prev=$('obs')?.value;panel();if(prev&&$('obs')){$('obs').value=prev;$('obs').parentElement.open=true}}
+ if(tab===1&&$("plantstats")){$("sp").disabled=!!s.day;$("plantstats").innerHTML="Roots "+round(s.root)+" · Shoots "+round(s.shoot)+"<br>Reproductive reserve "+round(s.bank)+"<br><small>Relative biomass units</small>";$("plantstats").parentElement.querySelector("small").textContent="Boost +"+round(s.food)}
+ live()
+}
+const score=x=>Math.round(clamp(x)*100)
+function run(n){
+ if(paired){paired=null;panel()}
+ for(let i=0;i<n&&!end();i++){
+ let old=s;s=advance(s,c,manual,lab);history.push(record(s,c,lab?'research':'game',manual));manual=0
+ if(old.stage!==3&&s.stage===3){stop();tab=2;panel();break}
+ }
+ display()
+}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='Play'}
+$('auto').onclick=()=>{if(timer)return stop();timer=setInterval(()=>run(1),520);$('auto').textContent='Pause'}
+$('step').onclick=()=>{stop();run(1)};$('week').onclick=()=>{stop();run(7)}
+$('pour').onclick=()=>{manual=Math.min(manual+8,lab?40:Math.min(s.tank,40));display(false)}
+function reset(research,keep=false){
+ stop();lab=research;s=start();manual=0;history=[];paired=null;tab=0
+ if(!keep){gen=1;c=structuredClone(defaults)}
+ $('research').classList.toggle('on',lab);$('game').classList.toggle('on',!lab);$('modal').close();panel();display()
+}
+function nextGen(){if(!confirm('Start the next generation? Export first to keep this run.'))return;gen++;c.seed=c.seed%99+1;reset(lab,true)}
+function modal(title,html){stop();$('title').textContent=title;$('article').innerHTML=html;$('modal').showModal()}
+function change(to){if(!s.day&&!manual&&!paired&&!s.fed)return reset(to,true)
+ modal('Start a new run?','Current records will be cleared. Export them first if you want to keep them.<div class="line"><button onclick="exportData()">Export CSV</button><button class="go" onclick="reset('+to+')">Start fresh</button><button onclick="reset('+to+',true)">Keep settings</button></div>')}
+$('restart').onclick=()=>{if(!s.day&&!manual&&!paired&&!s.fed)reset(lab);else change(lab)}
+$('game').onclick=()=>{if(lab)change(false)}
+$('research').onclick=()=>{if(!lab)change(true)}
+function record(a,b,mode,q){let {bugs,...settings}=b,{by,...daily}=a
+ return {mode,generation:gen,species:species[b.sp],...settings,...Object.fromEntries(insects.map((n,i)=>[n+'_opportunities',bugs[i]])),...Object.fromEntries(insects.map((n,i)=>[n+'_visits',by[i]])),manual_mm:q,...daily,stage:stages[a.stage]}}
+function simulate(config,key){
+ let a=start(),log=[]
+ do{a=advance(a,config,0,true);log.push(record(a,config,key,0))}while(a.day<100&&a.stage<5)
+ return log
+}
+function compare(){stop();paired=[simulate({...structuredClone(defaults),seed:c.seed,sp:c.sp},'reference'),simulate(c,'treatment')];choose(3)}
+function chart(logs,key,max){
+ return '<div class="screen" id="chart"><svg viewBox="0 0 360 131">'+rep(3,i=>'<path d="M32 '+(12+i*45)+'H340" stroke="#53445e"/><text x="2" y="'+(17+i*45)+'" fill="#fff" font-size="12">'+Math.round(max*(1-i/2))+'</text>')+logs.map((log,i)=>'<polyline fill="none" stroke="'+(i?'#ff76b5':'#ccfa71')+'" stroke-width="2.3" points="'+log.map(a=>(32+3.08*a.day)+','+(102-90*a[key]/max)).join(' ')+'"/>').join('')+'<text x="32" y="122" fill="white" font-size="13">0</text><text x="175" y="122" fill="white" font-size="13">Day 50</text><text x="313" y="122" fill="white" font-size="13">100</text></svg></div>'
+}
+function results(){
+ let logs=paired||[history],last=logs.map(l=>l.at(-1)||s)
+ let html=paired?'<b>Paired seasons</b><p class="minor">The scene shows your current run. Advancing time returns to that run.</p><p>Green · reference &nbsp; Pink · treatment</p><button onclick="paired=null;panel()">Show current run</button>':'<b>Current run</b>'
+ html+='<p>Soil water · mm</p>'+chart(logs,'w',90)+'<table><tr><th>End of record</th>'+(paired?'<th>Ref</th><th>Test</th>':'<th>Plant</th>')+'</tr>'
+ for(let [k,n] of Object.entries({day:'Day',bloom:'First flower day',used:'Irrigation (mm)',root:'Roots',shoot:'Shoots',bank:'Reproductive reserve',visits:'Visits',transfer:'Pollen deposits',poll:'Pollinated florets',theft:'Nectar thefts',rob:'Robberies',stolen:'Pollen thefts',seed:'Filled seeds',viable:'Viable at maturity'}))html+='<tr><td>'+n+'</td>'+last.map(a=>'<td>'+(k==='bloom'&&!a[k]?'–':round(a[k]))+'</td>').join('')+'</tr>'
+ return html+'</table>'+(lab?observationUI():'')+'<p class="minor">Each curve ends at maturity, loss or day 100. Biomass is in relative units. Viability is scored only at maturity.</p><button onclick="exportData()">Export '+(paired?'comparison':'run')+'</button>'
+}
+function observationUI(){
+return '<details><summary>Check measured soil water</summary><p class="minor">Paste a CSV with day,water_mm as the header. Use one end-of-day root-zone storage value per day in mm for the same soil depth. Use a matching treatment and sequence. This compares values without fitting parameters.</p><textarea style="width:100%" id="obs" aria-label="Observed soil water" rows="4" placeholder="day,water_mm"></textarea><button onclick="checkObs()">Compare observations</button><p id="error" role="status"></p></details>'
+}
+function residuals(raw,rows){
+ let [head,...lines]=raw.trim().split(/\r?\n/),seen=new Set()
+ if(head!=='day,water_mm'||!lines.length)throw Error('Start with day,water_mm and add measurements below.')
+ let errors=lines.map((line,i)=>{
+  let parts=line.split(',').map(v=>v.trim()),[d,w]=parts.map(Number)
+  if(parts.length!==2||!parts.every(Boolean)||!Number.isInteger(d)||!rows[d-1]||seen.has(d)||!Number.isFinite(w)||w<0)throw Error('Check line '+(i+2)+'. Use a unique simulated day and non-negative water storage.')
+  seen.add(d);return rows[d-1].w-w
+ })
+ return 'Days '+errors.length+' · RMSE '+round(Math.sqrt(errors.reduce((v,x)=>v+x*x,0)/errors.length))+' mm · Mean model minus observed '+round(errors.reduce((v,x)=>v+x,0)/errors.length)+' mm'
+}
+function checkObs(){try{$('error').textContent=residuals($('obs').value,paired?paired[1]:history)}catch(e){$('error').textContent=e.message}}
+function exportData(){
+ let rows=paired?paired.flat():history
+ if(!rows.length){alert('Advance a day to record data first.');return}
+ let keys=Object.keys(rows[0]),csv=[keys.join(','),...rows.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='EcoSim-'+(paired?'paired':'daily')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('csv').onclick=exportData
+reset(false)
+</script>
+<template id="book">
+<h3>Grow a second generation</h3>
+<p>Pick your daisy in Plant before day 1. Start with 8 mm of weekly irrigation, then press Play. Water draws from a 144 mm seasonal allowance. Use Water for an extra dose on the next day. Pause to adjust any setting.</p>
+<p>At first bloom, choose visitors and press Play again. Aim for 20 viable seeds. Reaching maturity with fewer still lets you sow any surviving seed. A new generation gets a new weather sequence and inherits your settings, without genetic evolution.</p>
+<details open><summary>What counts as pollination?</summary>
+<p>A visit can leave pollen on a stigma. Only compatible deposits count towards pollinated florets here. Filling seeds also requires resources. Visitors carry pollen from elsewhere, so the focal flower’s pollen stock is separate. This game excludes wind transfer and autonomous selfing.</p>
+<p>Nectar theft uses the normal entrance without floral contact in this model. Robbery uses holes. The hole option is a hypothetical comparison for these daisies. Pollen theft removes pollen without transfer. Insects can use different behaviours, and the simulated rates are invented. Nectar competition can reduce later visits.</p>
+<p>Try a ring of neighbours versus a single plant. Test water, 30% or 50% sucrose supplements. These choices adapt a field daisy practical to a new setting. They are not native nectar concentrations.</p></details>
+<details><summary>Research mode and CSV</summary><p>Compare two seasons runs the default settings and your current settings from seed, independently of the visible game. Both use the selected species and sequence. Reference weather is Spring. Choose Spring for both to hold climate constant. Use a different sequence to repeat. Both have unrestricted irrigation budgets. One-off watering and nutrient doses are excluded. Export saves the displayed comparison or the current daily log. Save before changing modes or generations.</p>
+<p>Daily fields include T (°C), R (rain mm), RH (%), I and light (incident and shaded MJ/m²/day), vpd (kPa), w (soil mm), trans and evap (mm/day). Stage, root, shoot, bank and condition are end-of-day values. Visits, transfers, thefts and irrigation used are cumulative. Seed is filled seed count. Viable is scored at maturity. A zero bloom day means no flowering yet.</p></details>
+<details><summary>Assumptions and limitations</summary>
+<p>Synthetic spring weather, no local forecast. Warmer & drier adds 3 °C, cuts rain depths by 45% and lowers humidity by 6 points. Heatwaves add 15 °C and interrupt rain on days 32–39 and 58–62. Downpours add a 55 mm event every 13 days in place of ordinary rainfall. These are teaching scenarios, not climate projections.</p>
+<p>The two Australian daisies have different artwork and share the same uncalibrated growth equations. A single reproductive cycle omits perennial carry-over. The targets, rooting depth proxy, chemistry, insect preferences and time scales are game rules. No measured mass, molecular ROS, seed viability or species forecasts are inferred.</p>
+<p>VPD uses FAO’s saturation pressure at daily mean temperature and RH, an approximation. Soil water tomorrow equals today’s storage plus rain and irrigation less runoff, drainage, evaporation and transpiration. An intercepted-light model adds carbon and subtracts maintenance respiration, shoot damage and reproductive allocation. Biomass uses relative units. The bar scale runs to 150 units. Stomatal opening, excess light and condition are illustrative indices. Extra nutrients are capped and do not model toxicity.</p>
+</details>
+<details><summary>Daily diagnostics</summary><div id="diagnostics"></div></details>
+<details><summary>Evidence and equations</summary><div id="references"></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px" id="equations"></pre></details>
+</template>
+<script>
+const references=[
+['Australian plant profiles','https://anpsa.org.au/plant_profiles/xerochrysum-bracteatum/','Golden everlasting and its papery bracts.'],
+['Australian National Botanic Gardens','https://anbg.gov.au/gnp/interns-2002/brachyscome-multifida.html','Cut-leaf daisy is perennial. The game covers one season only.'],
+['Ornamental Asteraceae drought screen','10.3390/agronomy13030687','Golden everlasting was among the more drought-sensitive taxa within this experiment. It provides no direct comparison with cut-leaf daisy.'],
+['Climate extremes and the carbon cycle','10.1038/nature12350','Short extremes can disrupt carbon uptake. The game represents lost growth and persistent condition costs, without transferring ecosystem estimates to a pot.'],
+['Putting mechanisms into crop production models','10.1111/pce.12119','Intercepted radiation is used as a carbon supply proxy. The light conversion here is an assumed gross coefficient, not an empirical net radiation-use efficiency.'],
+['Limits of thermal time','https://www.sciencedirect.com/science/article/pii/S1161030100000587','Heat units approximate development within bounds. A high-temperature downturn prevents unlimited acceleration.'],
+['FAO 56 meteorology','https://www.fao.org/4/X0490E/x0490e07.htm','Saturation vapour pressure equation. Daily means omit the diurnal cycle.'],
+['FAO 56 root-zone balance','https://www.fao.org/4/X0490e/x0490e0e.htm','A bounded store tracks water in and out. The demand calculation is a game heuristic, not Penman–Monteith.'],
+['Plant responses to rising VPD','10.1111/nph.16485','Dry air can reduce stomatal conductance while increasing demand. These effects are separate here.'],
+['Carbon balance under water stress','10.1111/j.1399-3054.2006.00621.x','Photosynthesis and respiratory costs can respond differently. Respiration here follows an assumed temperature multiplier.'],
+['Waterlogging tolerance','10.3389/fpls.2020.627331','Saturation can limit oxygen at roots. The high-water penalty is independent of the drought penalty.'],
+['FACE synthesis','10.1111/j.1469-8137.2004.01224.x','CO₂ enrichment can enhance carbon assimilation. A saturating response is conditional on light, water and nutrition.'],
+['Salinity tolerance','10.1146/annurev.arplant.59.032607.092911','Osmotic limitation is represented. Progressive ion toxicity is omitted.'],
+['Soil phosphorus availability','10.3389/fagro.2025.1630934','pH can alter nutrient availability. A smooth penalty replaces soil-specific chemistry.'],
+['Defoliation experiment','https://pubmed.ncbi.nlm.nih.gov/33874072/','Leaf removal changes available tissue. The daily shoot loss is a disturbance, without a fitted compensation response.'],
+['Single-visit deposition','10.1111/2041-210X.12074','Visitation alone is insufficient to identify effective pollinators. Contact, deposition and compatible delivery are separate events.'],
+['Nectar robbing tactics','10.1016/j.cois.2017.05.013','Animals can change access tactics. A hole is a route, not an insect identity.'],
+['Floral larceny meta-analysis','https://pubmed.ncbi.nlm.nih.gov/40028683/','Reproductive effects vary. Theft depletes a shared resource without a fixed seed penalty.'],
+['Pollen theft','10.1111/j.1469-185X.2008.00074.x','Pollen removal need not translate into successful delivery. Male reproductive success is not simulated.'],
+['Nectar feeding mechanics','10.1073/pnas.1108642108','Energy density and viscosity interact with feeding mechanics. Supplement preferences are hypotheses, not measured optima.'],
+['Plant neighbourhoods','10.1002/oik.12348','Neighbour effects vary across systems. The ring tests facilitation only.'],
+['Resource reallocation and pollen limitation','10.3732/ajb.93.2.271','Seed set can be resource limited even after pollen arrives. Filled seeds are capped by both pollinated florets and reproductive reserves.']]
+$('guide').onclick=()=>{
+ modal('Field guide',$('book').innerHTML)
+ $('diagnostics').innerHTML=s.day?'<p>Stomatal opening '+score(s.open)+'% · Stress '+score(s.stress)+'% · Excess light index '+score(s.stressLight)+'%</p><p>Carbon gain '+round(s.gain)+' · Maintenance '+round(s.resp)+' · Herbivory '+round(s.loss)+'</p><p>Evaporation '+round(s.evap)+' mm · Transpiration '+round(s.trans)+' mm · Drainage '+round(s.drain)+' mm · Runoff '+round(s.runoff)+' mm</p>':'Advance a day first.'
+ $('references').innerHTML=references.map(([a,b,d])=>'<p><a target="_blank" rel="noopener" href="'+(b.startsWith('10.')?'https://doi.org/':'')+b+'">'+a+'</a> · '+d+'</p>').join('')
+ $('equations').textContent=[clamp,rand,weather,advance].map(f=>f.toString()).join('\n\n')
+}
+</script></html>
