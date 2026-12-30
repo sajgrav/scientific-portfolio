@@ -1,5 +1,7 @@
-# Simulation Labs
+# simulation labs
 
-[Visit the website](https://sajgrav.github.io/scientific-portfolio/)
+an evolving collection of interactive digi-lab prototypes
 
-Interactive biochemistry models, audio visualisers and a browser-based notebook. The simulations are educational and use illustrative data.
+[open the labs](https://sajgrav.github.io/scientific-portfolio/) · [cell polarity lab](https://sajgrav.github.io/scientific-portfolio/labs/cell-polarity.html) · [source projects](https://github.com/sajgrav/simulation-labs)
+
+the models use illustrative data and selected experimental measurements for teaching.
