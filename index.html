@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sajgaj</title>
+<title>sajgaj · simulation labs</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:1060px;padding:clamp(12px,3vw,32px) 4%;color:#fff9ed;background:#100f1c;font:16px/1.5 system-ui,sans-serif}
@@ -19,8 +19,8 @@ a:first-of-type{margin-top:18px}a:after{content:'↗';color:var(--c)}a:hover,a:f
 article p,footer{color:#ccc6d7;font-size:14px}footer{margin:32px 0 16px;border-top:1px solid #484456;padding-top:18px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}#about p{margin:18px auto}h2{margin-top:20px}article{padding:14px}}
 </style>
-<main><section id="about"><h1>sajgaj</h1>
-<div class="screen"><canvas id="room" width="480" height="210" role="img" aria-label="Pixel art lab bench with a pink floating mushroom, a monarch butterfly and twinkling hearts and stars around the sajgaj sign">sajgaj</canvas></div>
+<main><section id="about"><h1>sajgaj · simulation labs</h1>
+<div class="screen"><canvas id="room" width="480" height="210" role="img" aria-label="Pixel art lab bench with a pink floating mushroom, a monarch butterfly and twinkling hearts and stars around a small pink sajgaj sign above rainbow pixel text reading simulation labs">sajgaj · simulation labs</canvas></div>
 <p>A collection of code and interactive simulations inspired by physical and biochemical concepts.</p></section>
 <h2 id="labs">Interactive simulations and tools</h2><div class="grid">
 <article style="--c:#d5e876"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h8v2h-1v5l6 9v2H1v-2l6-9V3H6zM9 3v6l-3 5h8l-3-5V3z"/><path d="M2 5h2v2H2zM15 9h2v2h-2z"/></svg>
@@ -39,7 +39,7 @@ function scene(){
  for(let j=0;j<9;j++)for(let i=-1;i<21;i++)R(i*25+j%2*12,18*j,24,17,['#433956','#463c5c','#493e5f'][(i+1+j*7)%3])
  B(100,5,280,130,'#8d77a3');R(104,9,272,121,'#211e3a');
  for(let i=0;i<17;i++)R(104,65+i*4,272,4,'rgb('+(34+i*9)+','+(30+i*4)+','+(61+i*5)+')')
- for(let i=0;i<44;i++){let x=i*73%268+106,y=i*47%74+11;if(x>138&&x<342&&y<70)continue;R(x,y,1,1,pink);if((tick+i*5)%31<4)dot(x,y,yellow)}
+ for(let i=0;i<44;i++){let x=i*73%268+106,y=i*47%74+11;if(x>138&&x<342&&y<72)continue;R(x,y,1,1,pink);if((tick+i*5)%31<4)dot(x,y,yellow)}
  for(let i=0;i<28;i++){let y=96+i*23%30;R(104+i*10,y,10,130-y,'#3b3057');for(let k=0;k<3;k++)R(106+i*10+k*3,y+3,1,2,i%3?yellow:pink)}
  for(let x of [142,335])R(x,8,4,122,'#69577e')
  for(let x of [0,388]){
@@ -66,6 +66,14 @@ function scene(){
 }
 const wing=["             ######","          ###o#o#o###","        ##o###++##o###","      ##o##++#+++#++#o#","    ##o##+++#++++#++###","   #o##++++#++++#++#o#","  ###+++++#++++#++###"," ##++####+++++#++#o#"," #++#++++####+++###","##+#++++#++++###o#","#+#+++##+++###o##","###########o###","#++#+++##+###","#++#++++##++##","##++#++++#++#o#"," #+++#+++#++###"," ##+++#++#++#o#","  #o#++#++###o#","   ###++###o##","     #o#o###","      ####"];
 const glyphs={
+i:["1","0","1","1","1","1","1"],
+m:["0000000","0000000","1110110","1001001","1001001","1001001","1001001"],
+u:["00000","00000","10001","10001","10001","10001","01111"],
+l:["110","010","010","010","010","010","011"],
+t:["00100","00100","11111","00100","00100","00100","00011"],
+o:["00000","00000","01110","10001","10001","10001","01110"],
+n:["00000","00000","11110","10001","10001","10001","10001"],
+b:["10000","10000","11110","10001","10001","10001","11110"],
 s:["00000","00000","01111","10000","01110","00001","11110"],
 a:["00000","00000","01110","00001","01111","10001","01111"],
 j:["00100","00000","01100","00100","00100","00100","00100","00100","11000"],
@@ -77,20 +85,31 @@ function sprite(rows,x,y,n,colors){
 }
 function decorate(){
  const t=tick/12;
- for(const [x,y,k] of [[121,32,2],[195,66,1],[278,21,1],[351,53,2],[226,20,1]]){
+ for(const [x,y,k] of [[121,32,2],[183,73,1],[286,19,1],[351,53,2],[225,13,1]]){
   const bright=Math.sin(t*2+x)>.3;
   sprite(['0110110','1221111','1211111','1111111','0111110','0011100','0001000'],x,y,k,{1:bright?'#ff86b6':'#c36593',2:bright?'#fff8e7':'#feb3d8'})
  }
- for(const [x,y] of [[156,24],[183,37],[263,73],[315,20],[325,67],[365,29],[114,62],[207,24],[241,79],[174,79],[289,60]]){
+ for(const [x,y] of [[156,24],[183,37],[263,73],[315,20],[325,67],[365,29],[114,62],[198,20],[241,79],[174,79],[290,78]]){
   const n=2+Math.round(1.6*Math.sin(t*2.8+x));
   pixel(x-n,y,2*n+1,1,yellow);pixel(x,y-n,1,2*n+1,yellow);
   if(n>=3)pixel(x-1,y-1,3,3,'#fffbe0')
  }
  for(const [dx,dy,color] of [[0,2,'#fa7025'],[-1,0,'#ffa531'],[1,0,'#ffa531'],[0,-1,'#ffa531'],[0,1,'#ffa531'],[0,0,'#c20c58']]){
-  [...'sajgaj'].forEach((letter,i)=>sprite(glyphs[letter],188+18*i+dx,29+dy,3,{1:color}))
+  [...'sajgaj'].forEach((letter,i)=>sprite(glyphs[letter],205+12*i+dx,23+dy,2,{1:color}))
  }
- sprite(["0000000","0111110","0121210","1111111","0033300","0033300","0000000"],155,38+3*Math.sin(t*3),3,{1:'#ff94bb',2:'#fff',3:'#e6d5b5'});
- const x=312+Math.round(2*Math.sin(t*1.4)),y=37+Math.round(4*Math.cos(t*2));
+ const rainbow=['#ff779e','#ff955e','#ffbd55','#ffe578','#c2ed76','#7ce9ab','#66e4de','#71cbff','#97a6ff','#c399ff','#df94ff','#ff91d0','#ff80af','#ff947c'];
+ const title=[...'simulation labs'];
+ const advance=ch=>ch===' '?8:glyphs[ch][0].length*2+2;
+ let pen=241-title.reduce((w,ch)=>w+advance(ch),0)/2, hue=0;
+ for(const ch of title){
+  if(ch!==' '){
+   sprite(glyphs[ch],pen+1,55,2,{1:'#120d21'});
+   sprite(glyphs[ch],pen,53,2,{1:rainbow[hue++]});
+  }
+  pen+=advance(ch);
+ }
+ sprite(["0000000","0111110","0121210","1111111","0033300","0033300","0000000"],151,25+3*Math.sin(t*3),3,{1:'#ff94bb',2:'#fff',3:'#e6d5b5'});
+ const x=319+Math.round(2*Math.sin(t*1.4)),y=26+Math.round(4*Math.cos(t*2));
  const fold=.62+.28*Math.cos(t*4.5);
  for(const side of [-1,1]){
   wing.forEach((row,j)=>[...row].forEach((v,i)=>{
