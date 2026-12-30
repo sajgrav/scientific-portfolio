@@ -33,29 +33,48 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 #key span{min-width:0;overflow-wrap:anywhere}#equations,td,th{overflow-wrap:anywhere}
 #key{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
 @media(max-width:720px){#key{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) auto}.bar span{overflow-wrap:anywhere}header small{white-space:nowrap}}
+#field{border:1px solid #946184;padding:12px;background:#1b1320;margin:14px 0;font:14px monospace}#field small{display:block;margin-top:8px;line-height:1.4}#field>div{margin:8px 0}select,#tools button,#play{color:#ffc4e1;background:#302132;border:1px solid #ac789d;padding:6px;font:13px monospace}#readout{color:#d5e876}#tools{font:13px monospace;color:#ffc1de;margin-bottom:8px}body:has(#three:checked) .view>svg{touch-action:none;cursor:grab;user-select:none}body:has(#three:checked) .view>svg:active{cursor:grabbing}#field input{width:100%}
+@media(max-width:650px){body:has(#three:checked) #views{flex-direction:column}main:has(#three:checked){display:flex;flex-direction:column}main:has(#three:checked) figure{order:-1;width:100%}}
+body.study :is(#settings,#timebox,#live,#standard,#hint,#key,#field> :not(:first-child),#report>*:not(#studyData)){display:none!important}
+body:not(.study) :is(#studySide,#transport,#studyData,#studyKey){display:none!important}
+#studySide{display:block;padding:16px}#studySide svg{width:100%;display:block}#values{line-height:2;font:14px/2 monospace}
+#studyKey,#quality,#studySide small,#when{font:13px/1.45 monospace;color:#dfc9de}#phase{color:#ffaad2;margin:.4em 0}
+#transport button{padding:6px 9px;font:13px monospace}#transport{margin:10px 0}#transport input{width:100%}
+#stops{display:flex;justify-content:space-between;gap:3px}#stops button{font:12px monospace;padding:4px;background:#322337;color:#ffd3e6}
+#studyData table{font-size:13px;width:100%}#studyData td,#studyData th{padding:6px 3px}#mode{max-width:73%}
+#studyMeta{margin-bottom:18px}#studyKey{margin-top:10px}body.study #field{padding:2px 10px}
 </style>
-<header><h1>CELL POLARITY LAB</h1><small><a href="../index.html#labs">← Labs</a></small></header>
-<nav aria-label="Topics"><button id="cell">Cell</button><button id="results">Results</button><button id="sources">References</button><label class="toggle" id="toggle"><input type="checkbox" role="switch" id="compare">Show control cell</label></nav>
-<main><article id="settings"></article><figure><small id="kind"></small><h2 id="topic"></h2><p id="model"></p>
-<div id="timebox"><div class="between"><label for="day">Time after irradiation</label><output for="day" id="dayText">Day 4</output></div><input type="range" id="day" min="1" max="11" value="4" step="1"><div class="ticks"><span>Day 1</span><span>Day 11</span></div></div><div id="views"><div class="view"><small id="testName" class="cellname">Test cell</small><svg viewBox="0 0 560 338" id="diagram" role="img" aria-label="Illustrated cell">
+<header><h1>CELL POLARITY LAB</h1><small><a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a></small></header>
+<nav aria-label="Topics"><button id="cell">Cell</button><button id="results">Results</button><button id="sources">References</button><label class="toggle" id="toggle"><input type="checkbox" role="switch" id="compare"><span id="compareLabel">Show control cell</span></label></nav>
+<main><article id="settings"></article><article id="studySide"><small>FLIGHT / % OF PREFLIGHT</small><h3 id="phase"></h3><div id="values"></div><svg id="traces" viewBox="0 0 280 165" role="img" aria-label="Flight measurements relative to preflight"></svg><small id="quality"></small><p>Dots show approximate study means. Lines connect observation windows.</p><details><summary>How shape is inferred</summary><p>We treat the cell as an ellipsoid. Its volume scales with width × depth × height. Assuming equal proportional changes in width and depth gives a scale factor of √(relative volume / relative height).</p><p>The turquoise fibres dim with projected actin signal. Their paths and bending are illustrative. The ellipsoid overestimates relative surface area by about 9.5 percentage points on average. See Study data. The microscope did not track each fibre.</p></details></article><figure><label class="toggle" style="float:right"><input type="checkbox" id="three" role="switch">3D</label><small id="kind"></small><h2 id="topic"></h2><p id="model"></p>
+<div id="timebox"><div class="between"><label for="day">Time after irradiation</label><output for="day" id="dayText">Day 4</output></div><input type="range" id="day" min="1" max="11" value="4" step="1"><div class="ticks"><span>Day 1</span><span>Day 11</span></div></div><section id="field" hidden>
+<div class="between"><label for="mode">3D field</label><select id="mode"><option>Uniform gravity</option><option>Centrifuge</option><option>Parabolic flight</option><option>Gravity gradient</option><option selected>Microgravity · Actin replay</option></select></div>
+<div id="dir"><label for="axis">Direction </label><select id="axis"><option>−Y ↓</option><option>+Y ↑</option><option>+X →</option><option>−X ←</option><option>+Z</option><option>−Z</option></select></div>
+<div id="spin"><label>Speed <output id="speed"></output><input type="range" id="rpm" min="0" max="300" value="100"></label><label>Radius <output id="radius"></output><input type="range" id="cm" min="1" max="20" value="10"></label></div>
+<div id="flight"><label>Flight time <output id="seconds"></output><input type="range" id="sec" min="0" max="62" value="0"></label><div class="ticks"><span>Pull-up</span><span>Free fall</span><span>Pull-out</span></div><button id="play">▶ Play flight</button></div>
+<div id="gradient"><label>Stretch axis <select id="stretch"><option>X</option><option>Y</option><option>Z</option></select></label></div>
+<div id="readout"></div><small id="note"></small>
+<small>Field preview only. Scores still use the original Gravity slider. Flight seconds and irradiation days are independent.</small>
+</section>
+<div id="transport"><div class="between"><button id="runStudy">▶ Play · 10×</button><output id="when" for="clock"></output></div><input aria-label="Microgravity replay seconds" id="clock" type="range" min="0" max="289" step="0.01" value="0"><div id="stops"></div></div><div class="between" id="tools" hidden><span>Drag to rotate · Pinch or scroll to zoom</span><button id="home3">Reset view</button></div><div id="views"><div class="view"><small id="testName" class="cellname">Test cell</small><svg viewBox="0 0 560 338" id="diagram" role="img" aria-label="Illustrated cell">
 <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#302338"/></pattern></defs>
 <rect width="560" height="338" fill="url(#grid)"/>
 <path d="M12 32V12H32M528 12H548V32M12 306V326H32M528 326H548V306" stroke="#ae7395" fill="none"/>
 <g id="base"></g><g id="scene"></g></svg><div id="live" aria-live="polite"></div></div>
-<div class="view" id="control" hidden><small class="cellname">Control cell</small><div id="copy"></div><div id="standard"></div></div></div>
-<p id="hint"></p>
+<div class="view" id="control" hidden><small class="cellname" id="controlLabel">Control cell</small><div id="copy"></div><div id="standard"></div></div></div>
+<div id="studyKey"><span style="color:#8df3eb">━━ F-actin</span> · <span style="color:#ff9bcf">◎ Membrane</span> · <span style="color:#ce99ff">● Nucleus</span><br>Fibre paths and cell outline are inferred. Rotate to see height along Y. Select Uniform gravity for the original model.</div><p id="hint"></p>
 <figcaption class="key" id="key"></figcaption></figure></main>
-<section hidden id="report"><h2>Metabolic flux & polarity</h2><p id="inputs"></p>
+<section hidden id="report"><div id="studyData"><h2>Flight observations</h2><p>Human primary macrophages · approximate means as % of preflight. A dash indicates no measurement.</p><table><thead><tr><th>Window</th><th>Actin</th><th>Volume</th><th>Height</th></tr></thead><tbody id="flightRows"></tbody></table><details><summary>Does the shape fit the surface measurements?</summary><p>Only partly. We used volume and height to draw the cell, then compared its smooth surface against an additional measurement in Fig. 3a. Both columns are percentages of their own preflight references.</p><table><tr><th>Time</th><th>Study ≈</th><th>Ellipsoid ≈</th></tr><tr><td>64 s</td><td>87%</td><td>97%</td></tr><tr><td>139 s</td><td>96%</td><td>108%</td></tr><tr><td>214 s</td><td>78%</td><td>85%</td></tr><tr><td>289 s</td><td>74%</td><td>82%</td></tr></table><p>The drawing overestimates relative surface area by about 9.5 percentage points on average. At 139 s the model gives an 8.4% increase and the graph suggests a 4% decrease. The baseline geometry is assumed. This discrepancy alone cannot identify its cause. This descriptive comparison uses the same study, rounded graph readings and an assumed starting shape. It cannot validate a biological mechanism.</p></details><p>SiR-actin projection is an imaging readout. It cannot identify individual filament orientations or the mass of polymerised actin. Volume and height come from Calcein imaging.</p><p>Preflight is a within-flight reference. Separate ground measurements also drifted. The flight differences cannot be attributed solely to gravity. See References for sources and assumptions.</p></div><h2>Metabolic flux & polarity</h2><p id="inputs"></p>
 <table id="data"></table><p>1× is the fixed control rate for each pathway. ROS and polarity are illustrative scores from 0 to 1.</p>
 <details><summary>Equations & assumptions</summary><div id="equations"></div></details></section>
-<section hidden id="refs"><div id="refpanel"><small>CALIBRATION REFERENCE · HUMAN SKIN FIBROBLASTS</small><h2>AG1522 · 6 Gy X-rays</h2>
+<section hidden id="refs"><article id="studyMeta" style="display:block"><h2>Microgravity · Actin & shape</h2><a href="https://doi.org/10.3390/ijms20102402">Thiel et al. (2019) · TEXUS-54 ↗</a><p>Approximate in-flight group means read from Figs. 3a and 4a, with windows from Table 3. Reference = 100%. The replay uses rounded window centres and linear interpolation. Preflight occupies zero on the display. The first transition bridges launch and the first observation. Timing within that gap is unknown.</p><p>The model applies a ratio of group means to a schematic ellipsoid. It does not recover a particular cell’s outline. The illustrated fibre curvature increases as the signal falls. Neither curvature nor direction was quantified here. The purple nucleus is a landmark. Error bars are omitted. Ground drift, bleaching and launch forces limit interpretation.</p><a href="https://pubmed.ncbi.nlm.nih.gov/17043654/">Dow et al. (2007), including P. O. Humbert · Scribble and epithelial migration ↗</a><p>Background on spatial regulation of polarity during migration. This experiment supplies no microgravity coefficients.</p><a href="https://www.latrobe.edu.au/lims/research-programs/space-biology/patrick-humbert">La Trobe · Patrick Humbert group ↗</a></article><div id="refpanel"><small>CALIBRATION REFERENCE · HUMAN SKIN FIBROBLASTS</small><h2>AG1522 · 6 Gy X-rays</h2>
 <p>Dihydroethidium (DHE) fluorescence relative to unirradiated cells. This is an indirect oxidative signal. Cell settings do not change these published measurements.</p>
 <small><span style="color:#ffadd2">● Published mean ± SEM</span> &nbsp; <span style="color:#d5e876">━ Fitted time course</span></small>
 <svg id="curve" role="img" viewBox="0 0 560 246"></svg>
 <label for="refTime">Time after irradiation</label><input type="range" id="refTime" min="1" max="11" step="1" value="4">
 <div id="read" aria-live="polite"></div><div id="stats"></div>
 <small>Errors are in multiples of the control signal. They describe agreement with the fitting data only.</small>
-<details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. No independent validation dataset was used.</p><p id="sensitivity"></p></details></div>
+<details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. RMSE divides the sum of squared residuals by 7 before taking the square root. The residual standard error uses 5 nominal degrees of freedom (7 means minus 2 fitted parameters), treating the selected peak time as fixed. No independent validation dataset was used.</p><p id="sensitivity"></p></details></div>
 <details><summary>Evidence behind the model</summary>
 <p><b style="font-size:15px">Fitted</b> The shape of the oxidative response over time for this one dose and cell line.</p>
 <p><b style="font-size:15px">Calculated</b> ATP and NADPH yields under the assumptions in Results. <a href="https://pubmed.ncbi.nlm.nih.gov/28270511/">How ATP rates are measured experimentally ↗</a></p>
@@ -147,7 +166,7 @@ function chart(day){
  const reading='Day '+day+' · Fit '+predicted(day).toFixed(2)+'× · '+(row?'Observed '+row[1].toFixed(1)+'×'+(row[2]===null?' (SEM unavailable)': ' ± '+row[2].toFixed(1)+(row[2]===0?' (rounded)':''))+' · n = '+row[3]:'No mean reported for this day');
  $('read').textContent=reading;$('curve').setAttribute('aria-label',reading);
  $('stats').textContent='MAE '+mae.toFixed(3)+' · RMSE '+rmse.toFixed(3)+' · 7 published means';
- $('fitInfo').textContent='Fit = 1 + '+fit.a.toFixed(3)+' × w(t). From day 1 to 4, w = (t − 1)/3. After day 4, w = exp[−'+fit.k.toFixed(3)+'(t − 4)]. We fixed the day 1 baseline and day 4 peak timing from the observations, then fitted amplitude and decay by unweighted least squares. Days without samples have fitted values only.';
+ $('fitInfo').textContent='Fit = 1 + '+fit.a.toFixed(3)+' × w(t). From day 1 to 4, w = (t − 1)/3. After day 4, w = exp[−'+fit.k.toFixed(3)+'(t − 4)]. We fixed the day 1 baseline and day 4 peak timing from the observations, then fitted amplitude and decay by unweighted least squares. Days without samples have fitted values only. Residual standard error ≈ '+Math.sqrt(fit.sse/(measured.length-2)).toFixed(3)+' (5 nominal degrees of freedom).';
  $('points').innerHTML='<tr><th>Day</th><th>Mean</th><th>SEM</th><th>n</th><th>Fit</th></tr>'+measured.map(([t,y,e,n])=>'<tr><td>'+t+'</td><td>'+y.toFixed(1)+'</td><td>'+(e===null?'—':e.toFixed(1))+'</td><td>'+n+'</td><td>'+predicted(t).toFixed(2)+'</td></tr>').join('');
 }
 
@@ -189,6 +208,195 @@ function bars(x){
  return '<div class="bar"><span>'+['ROS','ATP rate','Polarity'][i]+'</span><output>'+fmt(val)+(i===1?'×':'')+'</output><i><em style="width:'+Math.min(100,pct*100)+'%;background:'+['#ff8dc3','#ffd476','#d5e876'][i]+'"></em></i></div>'
  }).join('')
 }
+const camera=()=>({a:-.36,b:.27,z:1}), tau=2*Math.PI;
+let cam=camera(),timer,frame,experiment;
+const dirs=[[0,-1,0],[0,1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];
+function pauseFlight(){clearInterval(timer);timer=null;$('play').textContent='▶ Play flight'}
+$('play').onclick=()=>{
+ if(timer)return pauseFlight();
+ if(+$('sec').value===62)$('sec').value=0;
+ $('play').textContent='Ⅱ Pause';
+ timer=setInterval(()=>{if(++$('sec').value>=62)pauseFlight();refresh()},1000);refresh()
+};
+// Approximate flight means read from Thiel et al. 2019, Figs 4a and 3a.
+// Time, acquisition window, projected SiR-actin signal, Calcein volume, height.
+const observations=[
+ [0,'Preflight',100,100,100],[12,'4–19 s',83,null,null],
+ [64,'51–76 s',92,96,100],[139,'126–151 s',98,113,106],
+ [214,'201–226 s',98,79,109],[289,'276–301 s',98,74,111]
+];
+const replaying=()=>$('three').checked && $('mode').selectedIndex===4;
+let playback=0, stamp=0;
+const original={};
+function stopStudy(){cancelAnimationFrame(playback);playback=0;$('runStudy').textContent='▶ Play · 10×'}
+function advance(now){
+ if(!playback)return;
+ const u= Math.min(289,+$('clock').value+(now-stamp)/100);
+ if(now-stamp>=45){stamp=now;$('clock').value=u;refresh()}
+ if(+$('clock').value>=289)stopStudy();else playback=requestAnimationFrame(advance)
+}
+$('runStudy').onclick=()=>{
+ if(playback)return stopStudy();
+ if(+$('clock').value>=289)$('clock').value=0;
+ stamp=performance.now();playback=requestAnimationFrame(advance);$('runStudy').textContent='Ⅱ Pause'
+};
+$('clock').oninput=()=>{stopStudy();refresh()};
+function seekStudy(t){stopStudy();$('clock').value=t;refresh()}
+function estimate(t,j){
+ const series=observations.filter(r=>r[j]!=null);
+ const idx=series.findIndex(r=>r[0]>=t);
+ if(idx<0)return series[series.length-1][j];if(idx===0)return series[0][j];
+ const a=series[idx-1],b=series[idx];
+ return a[j]+(b[j]-a[j])*(t-a[0])/(b[0]-a[0])
+}
+function studyUI(active){
+ if(active===document.body.classList.contains('study'))return;
+ document.body.classList.toggle('study',active);
+ if(!active)stopStudy();
+ for(let [id,msg] of Object.entries({kind:'TEXUS-54 · HUMAN MACROPHAGE',topic:'Actin & cell shape',model:'Real microgravity · Study replay with an inferred 3D shape.',testName:'Flight',controlLabel:'Preflight · 1 g',compareLabel:'Compare baseline',results:'Study data'})){
+ if(active)original[id]=$(id).textContent;
+ $(id).textContent=active?msg:original[id]
+ }
+ $('other').setAttribute('aria-label',active?'Preflight reference':'Fixed reference cell');
+}
+function studyFrame(){
+ const t=+$('clock').value,a=estimate(t,2),v=estimate(t,3),h=estimate(t,4),w=Math.sqrt(v/h);
+ const row=observations.find(r=>r[0]===t);
+ $('when').textContent=row?row[1]:Math.round(t)+' s · interpolated';
+ $('phase').textContent=t===0?'Preflight reference':t<13?'Early actin dip':t<139?'Actin recovery':t<201?'Volume falls after peak':'Taller, narrower cell';
+ $('values').innerHTML=['SiR-actin','Volume','Height','Inferred width'].map((n,i)=>{
+ const z=[a,v,h,100*w][i];
+ return '<div class="between"><span>'+n+'</span><b style="color:'+['#8df3eb','#ff9bcf','#d5e876','#e2c5ff'][i]+'">≈ '+Math.round(z)+'%</b></div>'
+ }).join('');
+ $('quality').textContent=t>0&&t<64?'No early shape measurement. Volume and height interpolate from preflight to 51–76 s.':row?'Approximate figure means. Width is inferred.':'Between observations · linear interpolation.';
+ $('diagram').setAttribute('aria-label','Macrophage, '+$('when').textContent+', actin signal '+Math.round(a)+' percent');
+ const live={a,v,h,w,t};
+ frame=requestAnimationFrame(()=>{
+ render3($('scene'),experiment.x,experiment.p,4,0,dirs[0],live);
+ if(experiment.on)render3($('scene2'),base,baseline,4,0,dirs[0],{a:100,v:100,h:100,w:1,t:0})
+ })
+}
+
+$('stops').innerHTML=observations.map(([t])=>'<button onclick="seekStudy('+t+')">'+(t?t+'s':'Ref')+'</button>').join('');
+$('flightRows').innerHTML=observations.map(r=>'<tr>'+r.slice(1).map(q=>'<td>'+(q??'—')+'</td>').join('')+'</tr>').join('');
+const X=t=>34+t*.8,Y=y=>125-(y-70)*2;
+$('traces').innerHTML=[80,100,120].map(y=>'<path d="M34 '+Y(y)+'h232" stroke="#624357"/><text x="0" y="'+(Y(y)+4)+'" fill="#dabbd1" font-size="12">'+y+'</text>').join('')+[2,3,4].map((j,i)=>{
+ const pts=observations.filter(r=>r[j]!=null),col=['#8df3eb','#ff9bcf','#d5e876'][i];
+ return '<polyline fill="none" stroke="'+col+'" stroke-width="2" points="'+pts.map(r=>[X(r[0]),Y(r[j])].join(',')).join(' ')+'"/>'+pts.map(r=>'<circle cx="'+X(r[0])+'" cy="'+Y(r[j])+'" r="3" fill="'+col+'"/>').join('')
+}).join('')+'<path id="scan" d="M0 15V131" stroke="white" stroke-dasharray="3 3"/><text x="34" y="148" fill="#dfc9de" font-size="12">Ref</text><text x="228" y="148" fill="#dfc9de" font-size="12">289 s</text>';
+function refresh(){
+ studyUI(replaying());
+
+ const show=$('three').checked;
+ cancelAnimationFrame(frame);for(const id of ["base","base2"])$(id).style.display=show?"none":"";
+ $('field').hidden=$('tools').hidden=!show;
+ if(!show){pauseFlight();return}
+ if(replaying()){$('scan').setAttribute('transform','translate('+X(+$('clock').value)+' 0)');studyFrame();return}
+ const mode=$('mode').selectedIndex,rpm=+$('rpm').value,cm=+$('cm').value,t=+$('sec').value;
+ $('spin').hidden=mode!==1;$('flight').hidden=mode!==2;$('gradient').hidden=mode!==3;$('dir').hidden=mode>1;
+ $('speed').textContent=rpm+' rpm';$('radius').textContent=cm+' cm';$('seconds').textContent=t+' s';
+ const g=[experiment.p[1],(rpm*tau/60)**2*cm/100/9.80665,t<20||t>=42?1.8:0,1][mode];
+ $('readout').textContent=[g+' g · uniform',g.toFixed(2)+' ×g · outward',(t<20?'Pull-up':t<42?'Free fall':'Pull-out')+' · '+g+' g','Stretch '+$('stretch').value+' · compress other axes'][mode];
+ $('note').innerHTML=['Direction relative to the cell. Dragging rotates the camera.','Rotating frame at the sample. RCF = ω²r / g₀. Earth gravity excluded.','Idealised <a href="https://education.esa.int/parabolic_manoeuvres/" target="_blank" rel="noopener">ESA flight</a> · 20 / 22 / 20 s.','Relative acceleration across the cell. Normalised tensor eigenvalues (1, −½, −½). Exaggerated for visibility.'][mode];
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+ render3($('scene'),experiment.x,experiment.p,mode,g,mode===2?dirs[0]:dirs[$('axis').selectedIndex]);
+ if(experiment.on)render3($('scene2'),base,baseline,0,1,dirs[0])
+ })
+}
+function render3(el,x,p,m,g,d,study){
+ const {cos:C,sin:S}=Math,a=cam.a,b=cam.b,k=cam.z;
+ const project=([x,y,z])=>{if(study){x*=study.w;z*=study.w;y*=study.h/100}
+ const h=z*C(a)-x*S(a);
+ return [280+k*(x*C(a)+z*S(a)),169-k*(y*C(b)-h*S(b)),y*S(b)+h*C(b)]
+ };
+ const pt=v=>v.slice(0,2).map(n=>n.toFixed(1)).join(',');
+ let layers=[],front='',back='';
+ const path=(ps,c,w,o=1,dash='')=>'<polyline points="'+ps.map(pt).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+ function vector(v,u,col,w){
+ let [X,Y,Z]=project(v),[A,B,D]=project(u),l=Math.hypot(A-X,B-Y);
+ if(l<3)return '<circle cx="'+X+'" cy="'+Y+'" r="4" fill="'+col+'"/>';
+ let i=(A-X)/l,j=(B-Y)/l,h=Math.min(l*.4,w*3);
+ return path([[X,Y],[A,B]],col,w)+path([[A-h*i+h*j*.6,B-h*j-h*i*.6],[A,B],[A-h*i-h*j*.6,B-h*j+h*i*.6]],col,w)
+ }
+ const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const grid=m===3?[-90,0,90]:[-120,0,120];
+ for(let i of grid)for(let j of [-75,0,75])for(let l of [-68,68]){
+ const v=[i,j,l],u=v.map((n,q)=>n+(m===3?n*(q===$('stretch').selectedIndex?.45:-.225):d[q]*Math.min(64,32*Math.sqrt(g))));
+ if(g)back+=vector(v,u,'#82dbff',2)
+ }
+ const ring=(t,f)=>project([177*C(t)*C(f),114*S(t),104*C(t)*S(f)]);
+ for(let j=-5;j<=5;j++){
+ let ps=range(81,i=>ring(j*tau/24,i*tau/80));
+ back+=path(ps,'#ff9ace',1,.21);
+ front+=path(ps,'#ff89c5',2.6,.48,'0.1 7')
+ }
+ for(let j=0;j<24;j++)back+=path(range(45,i=>ring((i/44-.5)*Math.PI,j*tau/24)),'#ff92cc',1,.26);
+ const hull=range(121,i=>{
+ const t=tau*i/120,U=C(t),V=S(t),r=[177,114,104],s=r.map((n,q)=>{let [X,Y]=project(dirs[[2,1,4][q]]);return n*((X-280)*U+(Y-169)*V)});
+ return project(s.map((n,q)=>n*r[q]/Math.hypot(...s)))
+ });
+ const id='shell'+el.id;
+ let out='<defs><radialGradient id="'+id+'"><stop stop-color="#291439" stop-opacity=".45"/><stop offset=".8" stop-color="#542242" stop-opacity=".38"/><stop offset="1" stop-color="#ff80c0" stop-opacity=".38"/></radialGradient></defs><polygon points="'+hull.map(pt).join(' ')+'" fill="url(#'+id+')" stroke="#ff98cb" stroke-width="2"/>';
+ function put(name,v,size,angle=0,alpha=1){
+ let [X,Y,Z]=project(v);
+ layers.push([Z,'<g opacity="'+alpha*Math.min(1,.87+Z/420)+'">'+icon(name,X,Y,k*size*(1+Z/800),angle)+'</g>'])
+ }
+ if(study){
+ const loss=(100-study.a)/17,theta=study.t/46;
+ const wires=[[],[]];
+ for(let i=0;i<28;i++){
+ const angle=i*2.4,offset=.5+.32*S(i*1.8),tilt=.28*S(i*.7)+loss*.46*C(i*1.2);
+ const ps=range(39,j=>{
+ const u=(j/38*2-1)*Math.sqrt(.92-offset**2),phi=angle+tilt*u+.075*S(i+u*6)+loss*.32*S(theta+i*3+u*5);
+ const r=offset*(1-.21*loss*(1-u*u)*(.5+.5*C(i+theta+u*6)));
+ return project([177*u,114*r*C(phi),104*r*S(phi)])
+ });
+ const f=ps[19][2]>0?1:0;
+ wires[f].push(path(ps,i%4?'#61daca':'#c3fff4',k*(i%4?1.25:2.15),study.a/100*(f?.79:.38)))
+ }
+ const n=project([-35,0,0]);
+ out+='<g opacity=".33">'+back+'</g>'+wires[0].join('')+icon('nucleus',n[0],n[1],3.7*k)+wires[1].join('')+'<g opacity=".33">'+front+'</g>'+label(62,38,study.t?'µg':'1 g');
+ for(let i=0;i<3;i++){
+ const [xx,yy]=project(dirs[[2,1,4][i]]),dx=(xx-280)/k,dy=(yy-169)/k;
+ out+=path([[54,283],[54+25*dx,283+25*dy]],['#ff94bb','#d5e876','#82dbff'][i],2)+label(54+36*dx,288+36*dy,'XYZ'[i])
+ }
+ el.innerHTML=out;return
+ }
+ put('nucleus',[-54,0,0],4.1);
+ put('mito',[-105,48,26],1.45,-38);put('mito',[-76,-66,-16],1.5,25);put('mito',[47,-78,27],1.5,-12);
+ put('golgi',[25*x.pol,0,20],1.45,90);
+ for(let i=0;i<5;i++)back+=path(range(25,j=>{let t=j/24;return project([5+t*(54+93*x.pol),(i-2)*26+24*(1-x.pol)*S(4*t+i),25*C(i+t)])}),'#c5a4ff',2,.8);
+ for(let i=0;i<Math.round(8*x.u);i++)put('g6p',[-124,45-i*10,8*S(i)],.48);
+ for(let i=0;i<Math.round(12*x.nad);i++)put('nadph',[i*10-20,88-i*2,24*C(i)],.68);
+ for(let i=0;i<24*x.ros;i++)put('ros',[124*C(2.4*i),74*S(2.4*i),48*S(i*4+.6)],.85+x.ros*.4,0,Math.min(1,24*x.ros-i));
+ out+='<g opacity=".55">'+back+'</g>'+layers.sort((a,b)=>a[0]-b[0]).map(l=>l[1]).join('')+'<g opacity=".44">'+front+'</g>';
+ if(x.pol>0)out+=vector([20+25*x.pol,0,18],[20+172*x.pol,0,18],'#d5e876',3.8);
+ for(let i=0;i<Math.ceil(p[0]/20);i++)out+=icon('rays',388+i*28,35,1);
+ out+=label(63,38,m===3?'∇g':g.toFixed(2)+' g');
+ for(let i=0;i<3;i++){
+ let [X,Y]=project(dirs[[2,1,4][i]]),dx=(X-280)/k,dy=(Y-169)/k;
+ out+=path([[54,283],[54+25*dx,283+25*dy]],['#ff94bb','#d5e876','#82dbff'][i],2)+label(54+36*dx,288+36*dy,'XYZ'[i])
+ }
+ el.innerHTML=out
+}
+$('three').onchange=draw;
+$('field').oninput=e=>{if(e.target.id==='mode')draw();if(['mode','sec'].includes(e.target.id))pauseFlight();refresh()};
+$('home3').onclick=()=>{cam=camera();refresh()};
+function zoom(f){cam.z=Math.max(.58,Math.min(3,cam.z*f));refresh()}
+for(let svg of [$('diagram'),$('other')]){
+ const touches=new Map(),dist=()=>{const [p,q]=touches.values();return Math.hypot(p.x-q.x,p.y-q.y)};
+ svg.onpointerdown=e=>{if(!$('three').checked)return;svg.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)};
+ svg.onpointermove=e=>{
+ const prev=touches.get(e.pointerId);if(!prev||!$('three').checked)return;
+ let before=touches.size===2?dist():0;touches.set(e.pointerId,e);
+ if(before)return zoom(dist()/before);
+ cam.a+=(e.x-prev.x)*5/svg.clientWidth;cam.b+=(e.y-prev.y)*5/svg.clientWidth;refresh()
+ };
+ svg.onlostpointercapture=svg.onpointerup=svg.onpointercancel=e=>touches.delete(e.pointerId);
+ svg.onwheel=e=>{if($('three').checked){e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))}};
+ svg.ondblclick=()=>{if($('three').checked)$('home3').click()}
+}
+
 function draw(){
  const day=+$('day').value;
  $('dayText').textContent='Day '+day;$('refTime').value=day;chart(day);
@@ -196,8 +404,8 @@ function draw(){
  const params=spec.map((a,i)=>+$('s'+i).value),x=solve(params,day),on=$('compare').checked;
  params.forEach((n,i)=>$('v'+i).textContent=n+spec[i][6]);
  $('control').hidden=$('testName').hidden=!on;
- $('scene').innerHTML=picture(x,params);$('live').innerHTML=bars(x);
- $('diagram').setAttribute('aria-label','Test cell, ROS '+fmt(x.ros)+', polarity '+fmt(x.pol));
+ experiment={x,p:params,on};refresh();if(!$('three').checked){$('scene').innerHTML=picture(x,params);$('scene2').innerHTML=picture(base,baseline)}$('live').innerHTML=bars(x);
+ if(!replaying())$('diagram').setAttribute('aria-label','Test cell, ROS '+fmt(x.ros)+', polarity '+fmt(x.pol));
  $('hint').textContent=(params[0]===0?'No radiation · Time has no effect. ':day===1?'Day 1 · Assumed baseline. ':day===4?'Day 4 · Peak modelled response. ':day<4?'Rising modelled response. ':'Declining modelled response. ')+(on?'Fixed control · No radiation, 1 g, 5.5 mM glucose, 50% antioxidant capacity.':'Move a slider to see how the same cell responds. See References for the fibroblast curve.');
  if(params[1]!==1)$('hint').textContent='Gravity changes polarity only. Equal shifts above and below 1 g have the same assumed effect.'+(on?' The control stays at 1 g.':'');
  $('inputs').textContent='Day '+day+' · '+params.map((v,i)=>spec[i][0]+' '+v+spec[i][6]).join('  ·  ');
@@ -212,7 +420,7 @@ spec.forEach(([name,min,max,step,v,hint],i)=>{
  box.innerHTML='<div class="between"><label for="s'+i+'">'+name+'</label><output id="v'+i+'" for="s'+i+'"></output></div><input id="s'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><small>'+hint+'</small>';
  $('settings').append(box);$('s'+i).oninput=draw;
 });
-const reset=document.createElement('button');reset.textContent='Reset to control';reset.onclick=()=>{$('day').value=4;baseline.forEach((n,i)=>$('s'+i).value=n);draw()};$('settings').append(reset);
+const reset=document.createElement('button');reset.textContent='Reset to control';reset.onclick=()=>{pauseFlight();$('mode').selectedIndex=$('axis').selectedIndex=0;$('day').value=4;baseline.forEach((n,i)=>$('s'+i).value=n);draw()};$('settings').append(reset);
 $('kind').textContent='GENERIC MAMMALIAN CELL';$('topic').textContent='Oxidative stress & polarity';
 $('model').textContent='Reactive oxygen species (ROS) and polarity are scores. ATP rate is relative to control.';
 $('scene2').innerHTML=picture(base,baseline);$('standard').innerHTML=bars(base);$('other').setAttribute('aria-label','Fixed reference cell');
@@ -239,12 +447,14 @@ NADPH and PPP show identical fold changes because N = 2B. NADPH supports antioxi
 Fully oxidised glucose F = 0.8G(1 − 0.65R)
 Oxidative ATP = 28F
 Net ATP equivalents T = 2G + 30F − B
+
+At 0 mM glucose, modelled ATP production and polarity fall to zero because glucose is the only fuel represented. The basal ROS source remains active, and radiation can still contribute. This is a model boundary condition.
 Polarity = T/(T+4) × (1−0.6R) × (1−0.35|g−1|)
 
 One pass only. Pentoses leave the pathway. The example assumes two net ATP per glycolytic glucose, two GTP and 28 oxidative ATP per fully oxidised glucose, and one ATP spent for each glucose routed to the PPP. Other fuels, ATP consumption by the rest of the cell and adaptation over time are omitted.
 
 Gravity affects only the polarity score. The model assumes equal penalties for equal departures from 1 g, so 0 g and 2 g each reduce this score by 35%. This symmetry and its magnitude are untested assumptions. The arrow and fibres illustrate this score. Symbol counts are schematic. These equations describe a hypothesis, not a fitted response for a real cell.`;
-function tab(i){
+function tab(i){if(i){pauseFlight();stopStudy()}
  ['cell','results','sources'].forEach((k,j)=>$(k).setAttribute('aria-pressed',i===j));
  document.querySelector('main').hidden=i!==0;$('report').hidden=i!==1;$('refs').hidden=i!==2;$('toggle').hidden=i===2;
 }
